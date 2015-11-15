@@ -1,8 +1,15 @@
 #chromium source
 ##top-level code
 https://www.chromium.org/developers/how-tos/getting-around-the-chrome-source-code
-##android webview source
-https://docs.google.com/document/d/1a_cUP1dGIlRQFUSic8bhAOxfclj4Xzw-yRDljVk1wB0/edit?pli=1
+##android webview source tree
+### CHROMIUM TREE 
+ `external/chromium_org`
+### android tree 
+```
+frameworks/base/core/java/android/webkit/ 
+frameworks/webview 
+```
+ https://docs.google.com/document/d/1a_cUP1dGIlRQFUSic8bhAOxfclj4Xzw-yRDljVk1wB0/edit?pli=1
 #multi-process architecture
 https://www.chromium.org/developers/design-documents/multi-process-architecture
 * browser  runs the UI and manages tab and plugin processes
