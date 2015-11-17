@@ -55,5 +55,7 @@ RenderWidgetHostViewWin::OnMouseEvent
 WebCore::Widget
 ----Renderer----
 ```
+# mailbox
+Mailbox provides a means to share textures between command buffers and manage their lifetimes. The mailbox is a simple string identifier, which can be attached (consumed) to a local texture id for any command buffer, and then accessed through that texture id alias. Each texture id attached in this way holds a reference on the underlying real texture, and once all references are released by deleting the local texture ids, the real texture is also destroyed.
 # reference
 https://www.chromium.org/developers/design-documents
