@@ -32,6 +32,12 @@ jupiter\_LDADD = ../common/libjupcommon.a
 
 详细请参考：http://www.freesoftwaremagazine.com/articles/automatically_writing_makefiles_with_autotools
 
+#LIBADD
+LIBADD是新版本中替代LDADD的
+If you had other non-libtool libraries, you would also add these with -L and -l options:
+
+libfoo_la_LIBADD = libbar.la -L/opt/local/lib -lpng
+
 ## commands ##
 reconfig整个工程
 ```
@@ -83,11 +89,13 @@ hidrm_LDFLAGS = $(top_srcdir)/libHidrm/libHidrm.la -lpthread
 hidrm_CPPFLAGS = -I$(top_srcdir)/include 
 ```
 
-dir
+#dir
 
 ```
 SUBDIRS=libHidrm include plugins plugins/passthru plugins/playready TestProgram
 ```
+如果库A依赖于B，则B目录要放在A目录之前
+
 # package config
 ```
 prefix=/usr/local
@@ -111,3 +119,12 @@ Libs: -L${libdir} -lfoo
 * Cflags: The compiler flags specific to this package and any required libraries that don't support pkg-config. If the required libraries support pkg-config, they should be added to Requires or Requires.private.
 * Libs: The link flags specific to this package and any required libraries that don't support pkg-config. The same rule as Cflags applies here.
 * Libs.private: The link flags for private libraries required by this package but not exposed to applications. The same rule as Cflags applies here.
+
+#Turn thin archive into normal one
+chrome等其它开源库常用此方式管理静态库
+ar -t can be used to enumerate the object files in an archive, so after that it's just a matter of providing that list to ar as you usually would when creating an archive.
+```
+for lib in `find -name '*.a'`;
+    do ar -t $lib | xargs ar rvs $lib.new && mv -v $lib.new $lib;
+done
+```

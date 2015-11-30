@@ -4,6 +4,22 @@ Add your content here.
 
 [taglist](taglist.md)
 
+# vimdiff
+```
+vimdiff [file1] [file2]
+set scrollbind
+:set diff//Redoing the diff
+ctrl-w w//Switch viewport
+]c//jump to next
+[c//junp to prev
+:diffget//To replace a diff in the current viewport with that from the other viewport
+:do//diffget
+:diffput //To replace a diff in the other viewport with that from the current viewport
+:dp//diffput
+:63diffget//just get line 63
+:63,67diffget//get line 63~67
+```
+
 # commands #
 
 命令格式快速参考

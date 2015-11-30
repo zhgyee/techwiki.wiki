@@ -42,6 +42,10 @@ plugins/audio_opensles/Makefile.am
 +libplugin_audio_opensles_la_CPPFLAGS += -DANDROID=1 -fno-rtti -fno-exceptions -I${NDK}/platforms/android-21/arch-${TARGET_ARCH}/usr/include
 +libplugin_audio_opensles_la_LDFLAGS +=  -Wl,-shared,-Bsymbolic,--no-undefined,--whole-archive -L${NDK}/platforms/android-21/arch-${TARGET_ARCH}/usr/lib -lOpenSLES -lm
 ```
+##doubango与webrtc链接
+目前采用方法：将libtinyWRAP.so链接到libwebrtc.so上，然后将imsdroid中ngn stack中的librinyWRAP.so删除掉，使用push到/system/lib/下面的库，这样方便调试。
+webrtc如何编译成动态库请参考[gyp](gyp.md)
+
 #参考资源
 http://www.cnblogs.com/fuland/p/3654839.html
 http://www.shuyangyang.com.cn/jishuliangongfang/qitajishu/2013-07-26/96.html

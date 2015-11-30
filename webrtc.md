@@ -2,6 +2,8 @@ WebRTC
 =================
 
 官方指导 [webrtc native development]( http://www.webrtc.org/native-code/development )
+#webrtc动态库生成
+参考[gyp](gyp.md)
 ## 环境安装
 ### 下载工具Depot Tools
 http://dev.chromium.org/developers/how-tos/install-depot-tools
