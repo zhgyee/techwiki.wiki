@@ -1,4 +1,5 @@
 SDP: Session Description Protocol(会话描述协议)(RFC2327)
+
 SDP的目的就是在媒体会话中，传递媒体流信息，允许会话描述的接收者去参与会话。 SDP定义了绘画描述的统一格式,但并不定义多播地址的分配和SDP消息的传输,也不支持媒体编码方案的协商,这些功能均由下层传送协议完成.
 典型的会话传送协议包括:SAP(Session Announcement Protocol 会话公告协议),SIP,RTSP,HTTP,和使用MIME的E-Mail.(注意:对SAP只能包含一个会话描述,其它会话传诵协议的SDP可包含多 个绘画描述)
 SDP包括以下一些方面：
@@ -60,3 +61,29 @@ Media description, if present
 以上带"*"号的是可选的,其余的是必须的。一般顺序也按照上面的顺序来排列。
 a=*是sdp协议扩展属性定义，除上面以外的，分解时其它的都可以扔掉。
 a=charset属性指定协议使用的字符集。一般的是ISO-10646。
+#attr control
+From RFC 2326:
+----------------------------------------
+C.1.1 Control URL
+
+The "a=control:" attribute is used to convey the control URL. This
+attribute is used both for the session and media descriptions. If
+used for individual media, it indicates the URL to be used for
+controlling that particular media stream. If found at the session
+level, the attribute indicates the URL for aggregate control.
+
+Example:
+a=control:rtsp://example.com/foo
+
+This attribute may contain either relative and absolute URLs,
+following the rules and conventions set out in RFC 1808 [25].
+Implementations should look for a base URL in the following order:
+
+1. The RTSP Content-Base field
+2. The RTSP Content-Location field
+3. The RTSP request URL
+
+If this attribute contains only an asterisk (*), then the URL is
+treated as if it were an empty embedded URL, and thus inherits the
+entire base URL.
+[ref](http://osdir.com/ml/ietf.mmusic/2002-09/msg00006.html)

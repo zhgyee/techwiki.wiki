@@ -31,3 +31,21 @@ TEST_P(IsPrimeParamTest, HandleTrueReturn)
 }
 INSTANTIATE_TEST_CASE_P(TrueReturn, IsPrimeParamTest, testing::Values(3, 5, 11, 23, 17));
 ```
+
+#gtest运行时指定命令行参数
+refer webrtc/video/replay.cc
+```
+#include "gflags/gflags.h"
+//define flags
+DEFINE_int32(payload_type, 0, "Payload type");
+static int PayloadType() { return static_cast<int>(FLAGS_payload_type); }
+//entry point
+int main(int argc, char* argv[]) {
+  ::testing::InitGoogleTest(&argc, argv);
+  google::ParseCommandLineFlags(&argc, &argv, true);
+
+  webrtc::test::RunTest(webrtc::RtpReplay);
+  return 0;
+}
+
+```
