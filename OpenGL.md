@@ -3,7 +3,12 @@
 Add your content here.
 
 
-# Details #
+#GL error leak issue
+// glFinish() need dequeue buffer, and it is not 100% success   373
+// It generates gl error sometimes, this error will be there374
+// until glGetError called. Call GLUtils::dumpGLErrors to clean 375
+// the error in case it leaks to other functions376
+GLUtils::dumpGLErrors();
 
 # FBO
 * render to texture

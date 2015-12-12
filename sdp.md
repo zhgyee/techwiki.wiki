@@ -87,3 +87,17 @@ If this attribute contains only an asterisk (*), then the URL is
 treated as if it were an empty embedded URL, and thus inherits the
 entire base URL.
 [ref](http://osdir.com/ml/ietf.mmusic/2002-09/msg00006.html)
+
+#a=imageattr
+```
+a=imageattr:104 recv [x=[128:16:352],y=[96:16:288]] send [x=[128:16:352],y=[96:16:288]]
+a=fmtp:104 profile-level-id=42800d;max-mbps=11880;max-fs=396; impl=FFMPEG
+a=rtpmap:100 VP8/90000
+a=imageattr:100 recv [x=[128:16:352],y=[96:16:288]] send [x=[128:16:352],y=[96:16:288]]
+
+```
+imageattr表示发送方和接收方或以采用的分辨率范围。
+ The x-axis resolution can take the values 128 to 352 in 16 pixels
+ steps and 96 to 288 in 16 pixels steps.
+#rtp端口号
+m=video 12310 RTP/AVP 100
