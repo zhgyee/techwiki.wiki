@@ -12,6 +12,7 @@ Add your content here.  Format your content with:
 ```
 tcpdump -i eth0 -s0 -w /data/netdata.pcap 
 adb shell tcpdump -p -s 0 -w /sdcard/capture.pcap
+tcpdump -p -s 0 -w /sdcard/dump/capture.pcap
 ```
 
 再用wireshark查看

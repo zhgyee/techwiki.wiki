@@ -11,6 +11,18 @@ ClassName() = delete ;  (3) (since C++11)
 ClassName() = default ; (4) (since C++11)
 ```
 [ref](https://msdn.microsoft.com/en-us/library/dn457344.aspx)
+##explicit constructors
+```
+struct Foo {
+    int mem;
+    explicit Foo(int n) : mem(n) {}
+};
+Foo f(2); // f is direct-initialized:
+// constructor parameter n is copy-initialized from the rvalue 2
+// f.mem is direct-initialized from the parameter n
+//  Foo f2 = 2; // error: constructor is explicit
+```
+
 #destructor
 ##private&protected destructor
 If the base class destructor is private or protected then you cannot call delete through the base-class pointer.

@@ -1,7 +1,16 @@
 WebRTC
 =================
 
-官方指导 [webrtc native development]( http://www.webrtc.org/native-code/development )
+#官方指导 [webrtc native development]( http://www.webrtc.org/native-code/development )
+#SkywaySDK
+Skyway是docomo提供的一套sdk，本质上是webRTC的一个封装，功能上看website的介绍没啥区别。
+Skyway的基本信息，可以在他们的官网上看到：
+http://nttcom.github.io/skyway/en/docs/#Android
+SkywaySDK使用的lib可以参考以下的website：
+https://webrtc.org/native-code/android/
+通过用下面的build script，取得最新的版本：
+https://github.com/pristineio/webrtc-build-scripts
+可以通过代码，看出skyway与Android Framework的调用关系。
 #webrtc动态库生成
 参考[gyp](gyp.md)
 ## 环境安装

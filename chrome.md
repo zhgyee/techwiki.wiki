@@ -21,3 +21,4 @@
 7.    and, less obviously, the presentation infrastructure responsible for actually pushing a new frame to the OS (i.e. the browser UI and its compositor, the GPU process which actually communicates with the GL driver, etc).
 
 https://sites.google.com/a/chromium.org/dev/developers/how-tos/trace-event-profiling-tool/using-frameviewer
+
