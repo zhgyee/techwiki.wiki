@@ -20,6 +20,7 @@ Branch sf set up to track remote branch serverfix from origin.
 Switched to a new branch 'sf'
 ```
 现在你的本地分支 sf 会自动将推送和抓取数据的位置定位到 origin/serverfix 了。
+[ref](https://git-scm.com/book/zh/v1/Git-%E5%88%86%E6%94%AF-%E8%BF%9C%E7%A8%8B%E5%88%86%E6%94%AF)
 
 # 查看提交信息 #
 用id再看git show XXXX就可以看到那次提交的信息了
