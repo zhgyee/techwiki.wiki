@@ -12,3 +12,19 @@ Add your content here.
 # 使用eclipse静态分析代码
 * 在最底层函数上使用opencall hierarchy，可以看到调用堆栈
 * 在类名上使用open type hierarchy可以看到该类被使用的情况
+
+#Android JNI index
+add JNI include path under "preprocessor include path" tag
+
+#Android app setting
+ * properties->Android->isLibrary==>build project as a xx.jar lib
+ * properties->Java build path->libraries->add external JARs===>add external JAR for dependence
+ * properties->Java build path->order & Export===>choose JAR refer priority
+ * if a reference project contains index error, current project will lunch fail, and should remove project reference
+
+#Your Project contains error(s), please fix them before running your application
+project build ok, build contains index error, solutions:
+Windows->Show Views->Problems shows  errors
+delete these item, and then rebuild ok
+
+#Eclipse compiles successfully but still gives semantic errors

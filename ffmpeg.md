@@ -22,6 +22,8 @@ Add your content here.
 `ffmpeg.exe -s 720x480 -i input.yuv -pix_fmt nv12 output.yuv`
 ##es to mp4
 `ffmpeg -i video_es.h264 -vcodec copy video_es.mp4`
+##scale video
+`ffmpeg -i a.mov -vf scale=853:480 -acodec aac -vcodec h264 out.mp4`
 
 # Android build #
 build in SDK

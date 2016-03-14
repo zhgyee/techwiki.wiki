@@ -1,5 +1,16 @@
 #recommended reference
 csdn-jinzhuojun
+#Prevent GPU buffering using fence
+
+The drive to win frame rate benchmark wars has led driver writers to aggressively buffer drawing commands, and there have even been cases where drivers ignored explicit calls to glFinish() in the name of improved “performance”.  Today’s fence primitives do appear to be reliably observed for drawing primitives, but the semantics of buffer swaps are still worryingly imprecise.  A recommended sequence of commands to synchronize with the vertical retrace and idle the GPU is:
+```
+SwapBuffers();
+DrawTinyPrimitive();
+InsertGPUFence();
+BlockUntilFenceIsReached();
+```
+While this should always prevent excessive command buffering on any conformant driver, ***it could conceivably fail to provide an accurate vertical sync timing point if the driver was transparently implementing triple buffering***.
+- See more at: https://web.archive.org/web/20140719053303/http://www.altdev.co/2013/02/22/latency-mitigation-strategies/#sthash.JqdNiA89.dpuf
 
 #create GLFence frome fd
 ```
