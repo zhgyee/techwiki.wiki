@@ -32,6 +32,7 @@ Read user input -> run simulation -> issue rendering commands -> graphics drawin
 ![Timewarping ](http://www.chioka.in/wp-content/uploads/2015/03/render_pipeline_timewarping.png)
 
 [What is Motion-To-Photon Latency](http://www.chioka.in/what-is-motion-to-photon-latency/)
+
 [Latency Mitigation Strategies](https://web.archive.org/web/20140719053303/http://www.altdev.co/2013/02/22/latency-mitigation-strategies/)
 
 # graphic batching
@@ -64,6 +65,8 @@ Raster scanning is the process of displaying an image by updating each pixel one
 
 It’s necessary that pixel data be scanned into the display in some time-sequential pattern, because the video link (HDMI, for example) transmits pixel data in a stream. However, it’s not required that these changes become visible over time. It would be quite possible to scan in a full frame to, say, an LCD panel while it was dark, wait until all the pixel data has been transferred, and then illuminate all the pixels at once with a short, bright light, so all the pixel updates become visible simultaneously.
 
+related potential solution: increase the speed of scan-out and the speed with which displays turn streamed pixel data into photons without increasing the frame rate. For example, suppose that a graphics chip could scan-out a frame buffer in 8 ms, even though the frame rate remained at 60 Hz; scan-out would complete in half the frame time, and then no data would be streamed for the next 8 ms. If the display turns that data into photons as soon as it arrives, then overall latency would be reduced by 8 ms, even though the actual frame rate is still 60 Hz. And, of course, the benefits would scale with higher scan-out rates. This approach would not improve perceived display quality as much as higher frame rates, but neither does it place higher demands on rendering, so no reduction in rendering quality is required. Like higher frame rates, though, this would only benefit AR/VR, so it is not going to come into existence in the normal course of the evolution of display technology.[ref](http://blogs.valvesoftware.com/abrash/latency-the-sine-qua-non-of-ar-and-vr/)
+
 ![Raster scanning](http://media.steampowered.com/apps/abrashblog/blog8_fig1.png)
 
 [Raster-Scan Displays: More Than Meets The Eye](http://blogs.valvesoftware.com/abrash/raster-scan-displays-more-than-meets-the-eye/)
@@ -84,6 +87,9 @@ Essentially this means that with double-buffered VSync, the framerate can only b
 
 ##triple-buffering
 There is a technique called triple-buffering that solves this VSync problem. Lets go back to our 50FPS, 75Hz example. Frame 1 is in the frame buffer, and 2/3 of frame 2 are drawn in the back buffer. The refresh happens and frame 1 is grabbed for the first time. The last third of frame 2 are drawn in the back buffer, and the first third of frame 3 is drawn in the second back buffer (hence the term triple-buffering). The refresh happens, frame 1 is grabbed for the second time, and frame 2 is copied into the frame buffer and the first part of frame 3 into the back buffer. The last 2/3 of frame 3 are drawn in the back buffer, the refresh happens, frame 2 is grabbed for the first time, and frame 3 is copied to the frame buffer. The process starts over. This time we still got 2 frames, but in only 3 refresh cycles. That's 2/3 of the refresh rate, which is 50FPS, exactly what we would have gotten without it. Triple-buffering essentially gives the video card someplace to keep doing work while it waits to transfer the back buffer to the frame buffer, so it doesn't have to waste time. Unfortunately, triple-buffering isn't available in every game, and in fact it isn't too common. It also can cost a little performance to utilize, as it requires extra VRAM for the buffers, and time spent copying all of them around. However, triple-buffered VSync really is the key to the best experience as you eliminate tearing without the downsides of normal VSync (unless you consider the fact that your FPS is capped a downside... which is silly because you can't see an FPS higher than your refresh anyway).
+##Front Buffer Rendering
+a single buffer that you can render to while it is being scanned to the screen. To avoid tear lines, it is up to the application to draw only in areas of the window that aren't currently being scanned out.
+[ref](https://developer.oculus.com/documentation/mobilesdk/latest/concepts/mobile-frontbufferrendering/)
 
 
 
@@ -101,6 +107,9 @@ There is a technique called triple-buffering that solves this VSync problem. Let
 
 #reference
 [Latency – the sine qua non of AR and VR](http://blogs.valvesoftware.com/abrash/latency-the-sine-qua-non-of-ar-and-vr/)
+
 [Optimizing VR Graphics with Late Latching](https://developer.oculus.com/blog/optimizing-vr-graphics-with-late-latching/)
+
 [Squeezing Performance out of your Unity Gear VR Game](https://developer.oculus.com/blog/squeezing-performance-out-of-your-unity-gear-vr-game/)
+
 [Abrash dev days](http://media.steampowered.com/apps/abrashblog/Abrash%20Dev%20Days%202014.pdf)
