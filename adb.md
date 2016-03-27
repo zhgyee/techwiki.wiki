@@ -14,3 +14,10 @@ Note: idVendor/idProduct get from lsusb
 
 有时遇到占用5357端口的进程杀不掉，通过`netstat -nao|findstr "5037"`查看哪个进程占用此端口，一般是系统服务LogAndAlerts，
 可以通过修改环境变量`ANDROID_ADB_SERVER_PORT`来修改adb的端口号
+
+#send broadcast intent
+`adb shell am broadcast -a test_dialog`
+
+`adb shell am broadcast -a com.android.test --es test_string "this is test string" --ei test_int 100 --ez test_boolean true`
+
+说明：test_string为key，"this is test string"is value，分别为String类型，int类型，boolean类型
