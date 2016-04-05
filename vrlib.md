@@ -6,8 +6,8 @@ AppLocal::VrThreadFunction()->JavaSample::Frame()->DrawEyeViewsPostDistorted()->
 							TimeWarpLocal::WarpSwap<----ivr_WarpSwap
 									|
 									|------<sync>--->WarpToScreen()
-```
 									-------<async>-->wait warp thread
+```
 #event seq
 ```
 VrActivity
