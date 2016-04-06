@@ -1,4 +1,5 @@
 #draw swq
+```
 AppLocal::VrThreadFunction()->JavaSample::Frame()->DrawEyeViewsPostDistorted()->DrawEyeView()
 															|
 															v
@@ -6,7 +7,9 @@ AppLocal::VrThreadFunction()->JavaSample::Frame()->DrawEyeViewsPostDistorted()->
 									|
 									|------<sync>--->WarpToScreen()
 									-------<async>-->wait warp thread
+```
 #event seq
+```
 VrActivity
 	+->dispatchGenericMotionEvent->nativeTouch->queue "touch" msg-+
 	+->dispatchKeyEvent->nativeKeyEvent->queue "key" msg----------v
@@ -16,3 +19,4 @@ VrActivity
 								V
 				IdealseePlayer::OnKeyEvent
 				IdealseePlayer::Frame(input)
+```
