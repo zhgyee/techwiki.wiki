@@ -1,7 +1,13 @@
 # 解决chrome不能显示thread info
 
 打开trace.html，删除所有window.history的函数
+# systrace嵌套问题
+python systrace.py -b 增加kernel trace buffer size
 
+#ftrace
+```
+/sys/kernel/debug
+```
 #atrace
 ```
 adb shell atrace -b 10000 -c am shedgfx view --async_start > C:\Users\user1\Desktop\log.txt 

@@ -4,6 +4,7 @@
 
 #3D Graphics Rendering Pipeline
 ![3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+
 ##vertex processing
 ![Coordinates Transformation](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_CoordTransform.png)
 
@@ -52,6 +53,18 @@ GLUtils::dumpGLErrors();
 * offscreen rendering
 
 There are two types of framebuffer-attachable images; texture images and renderbuffer images. If an image of a texture object is attached to a framebuffer, OpenGL performs "render to texture". And if an image of a renderbuffer object is attached to a framebuffer, then OpenGL performs "offscreen rendering".
+## Read texture data with FBO ##
+```
+GLuint fbo;
+glGenFramebuffers(1, &fbo);
+glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texId, 0);
+
+unsigned char * buf = (unsigned char *) malloc(eyeResolution * eyeResolution * 8);
+glReadPixels(0, 0, eyeResolution, eyeResolution, GL_RGBA, GL_UNSIGNED_BYTE, (void *) buf);
+glDeleteFramebuffers(1, &fbo);
+```
+**Note:Another way to read texture data is using BufferConsumer::getCurrentBuffer() API in native space**
 
 http://www.songho.ca/opengl/gl_fbo.html
 
