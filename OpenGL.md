@@ -4,6 +4,7 @@
 
 #3D Graphics Rendering Pipeline
 ![3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+
 ##vertex processing
 ![Coordinates Transformation](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_CoordTransform.png)
 
