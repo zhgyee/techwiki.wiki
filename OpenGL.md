@@ -1,6 +1,43 @@
 # Introduction #
 
-Add your content here.
+
+
+#3D Graphics Rendering Pipeline
+![3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+##vertex processing
+![Coordinates Transformation](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_CoordTransform.png)
+
+* Model Transform (or Local Transform, or World Transform)
+* View Transform
+* Projection Transform - Perspective Projection
+* Projection Transform - Orthographic Projection
+
+##Rasterization
+![Rasterization](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Rasterization.png)
+In this rasterization stage, each primitive (such as triangle, quad, point and line), which is defined by one or more vertices, are raster-scan to obtain a set of fragments enclosed within the primitive. Fragments can be treated as 3D pixels, which are aligned with the pixel-grid. The 2D pixels have a position and a RGB color value. The 3D fragments, which are interpolated from the vertices, have the same set of attributes as the vertices, such as position, color, normal, texture.
+The substages of rasterization include:
+
+* viewport transform
+* clipping
+* perspective division
+* back-face culling
+* scan conversion. 
+
+The rasterizer is not programmable, but configurable via the directives.
+
+##Fragment Processing
+After rasterization, we have a set of fragments for each primitive. A fragment has a position, which is aligned to the pixel-grid. It has a depth, color, normal and texture coordinates, which are interpolated from the vertices.
+The fragment processing focuses on the __texture and lighting__ , which has the greatest impact on the quality of the final image. 
+The operations involved in the fragment processor are:
+
+* The first operation in fragment processing is texturing.
+* Next, primary and secondary colors are combined, and fog calculation may be applied.
+* The optional scissor test, alpha test, stencil test, and depth-buffer test are carried out, if enabled.
+* Then, the optional blending, dithering, logical operation, and bitmasking may be performed.
+
+#homogeneous coordinates
+
+if the w-component is not equal to 1, then (x, y, z, w) corresponds to Cartesian coordinates of (x/w, y/w, z/w). If w=0, it represents a vector, instead of a point (or vertex).
 
 
 #GL error leak issue
@@ -24,16 +61,20 @@ http://www.songho.ca/opengl/gl_fbo.html
 
 http://www.shaderific.com/glsl-functions/
 
+#Pixel vs. Fragment
+Pixels refers to the dots on the display, which are aligned in a 2-dimensional grid of a certain rows and columns corresponding to the display's resolution. A pixel is 2-dimensional, with a `(x, y)` position and a RGB color value (there is no alpha value for pixels). The purpose of the Graphics Rendering Pipeline is to produce the color-value for all the pixels for displaying on the screen, given the input primitives.
+
+In order to produce the grid-aligned pixels for the display, the rasterizer of the graphics rendering pipeline, as its name implied, takes each input primitive and perform raster-scan to produce a set of grid-aligned fragments enclosed within the primitive. A fragment is 3-dimensional, with a `(x, y, z)` position. The (x, y) are aligned with the 2D pixel-grid. The z-value (not grid-aligned) denotes its depth. The z-values are needed to capture the relative depth of various primitives, so that the occluded objects can be discarded (or the alpha channel of transparent objects processed) in the output-merging stage.
+Fragments are produced via interpolation of the vertices. Hence, a fragment has all the vertex's attributes such as color, fragment-normal and texture coordinates.
+
+
+
 # Reference #
 
-比较简明的教程，适合入门
+[简明教程，适合入门](http://open.gl/)
 
-http://open.gl/
+[入门教程](http://duriansoftware.com/joe/An-intro-to-modern-OpenGL.-Chapter-4:-Rendering-a-Dynamic-3D-Scene-with-Phong-Shading.html)
 
-入门教程
+[有很多的教程和练习](http://en.wikibooks.org/wiki/OpenGL_Programming)
 
-http://duriansoftware.com/joe/An-intro-to-modern-OpenGL.-Chapter-4:-Rendering-a-Dynamic-3D-Scene-with-Phong-Shading.html
-
-有很多的教程和练习
-
-http://en.wikibooks.org/wiki/OpenGL_Programming
+[3D Graphics with OpenGL Basic Theory](http://www.ntu.edu.sg/home/ehchua/programming/opengl/cg_basicstheory.html)

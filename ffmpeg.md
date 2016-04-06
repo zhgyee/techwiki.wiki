@@ -1,7 +1,21 @@
 # Introduction #
 
 Add your content here.
+#pc configure
+```
+sudo apt-get install libsdl2-dev
+ ./configure 
+ make -j
 
+```
+
+#live streaming using ffmpeg
+##run ffserver
+`./ffserver -f tests/ffserver.conf &`
+##using ffmpeg feed the server
+`./ffmpeg -i ~/Videos/SEX-360.mp4 http://localhost:9999/feed1.ffm`
+##using ffplay to veriry the server
+`./ffplay http://localhost:9999/test -loglevel debug`
 
 # Arch byte ops#
  Arch-specific headers can provide any combination of
@@ -18,6 +32,8 @@ Add your content here.
  The unaligned variants are AV_[RW][BLN][8-64] and AV_COPY*U.
  
 # FFMPEG usefull command-line
+##play rtsp
+`/ffplay rtsp://192.168.249.14:8554/girl-360.264 -rtsp_transport tcp -loglevel debug`
 ##yuv format convert
 `ffmpeg.exe -s 720x480 -i input.yuv -pix_fmt nv12 output.yuv`
 ##es to mp4

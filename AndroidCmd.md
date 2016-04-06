@@ -9,3 +9,5 @@ $ ndk-build
 $ ant -q debug
 $ adb install -r bin/ARMVR-debug.apk
 ```
+对第三方库的引用，路径是相对的，否则可能会出现含有如下文字的异常:  
+    resolve to a path with no project.properties file for project  

@@ -41,3 +41,57 @@ kworker/u8:0-6     (    6) [001] ...1  8398.841390: workqueue_execute_end: work 
 Binder_2-215   (  149) [002] ...1  8398.837201: tracing_mark_write: B|149|hwc_prepare_display
 Binder_2-215   (  149) [002] ...1  8398.837304: tracing_mark_write: E
  ```
+
+# trace in NDK
+
+All it takes is writing properly formatted strings to /sys/kernel/debug/tracing/trace_marker, which can be opened without problems. Below is some very minimal code based on the cutils header and C file. I preferred to re-implement it instead of pulling in any dependencies, so if you care a lot about correctness check the rigorous implementation there, and/or add your own extra checks and error-handling.
+
+```
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+
+#define ATRACE_MESSAGE_LEN 256
+static int     atrace_marker_fd = -1;
+
+void trace_init()
+{
+  atrace_marker_fd = open("/sys/kernel/debug/tracing/trace_marker", O_WRONLY);
+  if (atrace_marker_fd == -1)   { /* do error handling */ }
+}
+
+inline void trace_begin(const char *name)
+{
+    char buf[ATRACE_MESSAGE_LEN];
+    int len = snprintf(buf, ATRACE_MESSAGE_LEN, "B|%d|%s", getpid(), name);
+    write(atrace_marker_fd, buf, len);
+}
+
+inline void trace_end()
+{
+    char c = 'E';
+    write(atrace_marker_fd, &c, 1);
+}
+
+inline void trace_counter(const char *name, const int value)
+{
+    char buf[ATRACE_MESSAGE_LEN];
+    int len = snprintf(buf, ATRACE_MESSAGE_LEN, "C|%d|%s|%i", getpid(), name, value);
+    write(atrace_marker_fd, buf, len);
+}
+
+inline void trace_async_begin(const char *name, const int32_t cookie)
+{
+    char buf[ATRACE_MESSAGE_LEN];
+    int len = snprintf(buf, ATRACE_MESSAGE_LEN, "S|%d|%s|%i", getpid(), name, cookie);
+    write(atrace_marker_fd, buf, len);
+}
+
+inline void trace_async_end(const char *name, const int32_t cookie)
+{
+    char buf[ATRACE_MESSAGE_LEN];
+    int len = snprintf(buf, ATRACE_MESSAGE_LEN, "F|%d|%s|%i", getpid(), name, cookie);
+    write(atrace_marker_fd, buf, len);
+}
+
+```

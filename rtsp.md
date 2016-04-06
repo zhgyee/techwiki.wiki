@@ -12,3 +12,5 @@ Cseq: 5
 Session: 78245714208450
 Public: DESCRIBE, SETUP, TEARDOWN, PLAY, PAUSE, OPTIONS, ANNOUNCE, RECORD
 ```
+#vlc rtsp server
+http://blog.csdn.net/beitiandijun/article/details/9232405
