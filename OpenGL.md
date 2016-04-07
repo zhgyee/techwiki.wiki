@@ -36,6 +36,9 @@ The operations involved in the fragment processor are:
 * The optional scissor test, alpha test, stencil test, and depth-buffer test are carried out, if enabled.
 * Then, the optional blending, dithering, logical operation, and bitmasking may be performed.
 
+#vertex transform
+![vertex transform](http://www.scratchapixel.com/images/upload/perspective-matrix/vertex-transform-pipeline.png?)
+
 #homogeneous coordinates
 
 if the w-component is not equal to 1, then (x, y, z, w) corresponds to Cartesian coordinates of (x/w, y/w, z/w). If w=0, it represents a vector, instead of a point (or vertex).
