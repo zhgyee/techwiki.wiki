@@ -1,3 +1,8 @@
+#Row Major vs Column Major Vector
+when by convention we decide to express vectors or points in row-major order ([1x3]), we need to put the point on the left side of the multiplication and the [3x3] on the right inside of the multiplication sign. This is called in mathematics, a left or pre-multiplication. If you decide to write the vectors in column-major order instead ([3x1]), the [3x3] matrix needs to be of the left side of the multiplication and the vector or point on the right inside. This is called a right or post-multiplication.
+
+[Row Major vs Column Major Vector](http://www.scratchapixel.com/lessons/mathematics-physics-for-computer-graphics/geometry/row-major-vs-column-major-vector)
+
 #transposed matrix
 
 ```
