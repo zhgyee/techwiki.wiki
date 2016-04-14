@@ -1,25 +1,16 @@
-#android usage
-## commands
+#apitrace
+##use in android
 ```
-adb shell setprop debug.egl.trace systrace
-adb shell setprop debug.egl.debug_proc com.idsee.ar
-adb shell stop
-adb shell start
-run app
+export PROCNAME=com.idsee.ar
+adb push ./build/wrappers/egltrace.so /data/
+adb push $ANDROID_NDK/sources/cxx-stl/gnu-libstdc++/4.8/libs/armeabi-v7a/thumb/libgnustl_shared.so /data/
+adb shell setprop wrap.$PROCNAME LD_PRELOAD="/data/libgnustl_shared.so:/data/egltrace.so"
+adb shell setprop debug.apitrace.procname $PROCNAME
+adb shell am start -an com.idsee.ar/.activity.HomeActivity 
+adb pull /data/data/$PROCNAME/$PROCNAME.trace
+
 ```
 
-##TRACING OPTIONS
-The type of tracing is controlled by the debug.egl.trace property, which can
-take three values:
-	* systrace
-	* error
-	* number 1
-
-1. When debug.egl.trace is systrace, then the GLES calls are redirected to the Systrace subsystem
-
-2. If debug.egl.trace is error, the tracer will log (logcat log) the errors in the GLES functions plus a callstack.
-
-3. Setting debug.egl.trace to 1 will redirect the tracing to Android log (logcat again).
-
-Here though, if you also set *debug.egl.debug_proc* to a valid process name, then
-only that application will be traced, and the collected data will be sent to your developing machine.
+#gltrace
+##using in eclipse
+##using in monitor

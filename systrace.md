@@ -7,6 +7,16 @@ python systrace.py -b 增加kernel trace buffer size
 #ftrace
 ```
 /sys/kernel/debug
+
+#Wall time & cpu time
+cpu time是真正运行的时间，cpu从runnable状态转到running时，才累计cpu time，而wall time是整体的耗时。
+
+# tracing kernel function
+
+```
+-k <KFUNCS>
+--ktrace=<KFUNCS>	Trace the activity of specific kernel functions, specified in a comma-separated list.
+
 ```
 #atrace
 ```
