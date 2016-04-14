@@ -12,5 +12,7 @@ internal calls are not traced.
 
 #ref
 [linuxconjapan-ftrace-2014](http://events.linuxfoundation.org/sites/events/files/slides/linuxconjapan-ftrace-2014.pdf)
+
 [kernel doc](https://www.kernel.org/doc/Documentation/trace/events.txt)
-[Android Debugging and Performance]
+
+[Android Debugging and Performance]()
