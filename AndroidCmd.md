@@ -20,3 +20,12 @@ $ adb install -r bin/ARMVR-debug.apk
 ```
 adb shell input swipe 500 500 0 0
 ```
+
+# start activity
+```
+adb shell am start -an com.idealsee.settings/.UnityPlayerActivity
+adb shell am start -an com.idsee.ar/.activity.HomeActivity --es video_path "/sdcard/Movies/谍影重重_2D.mp4" --ei video_type "1"
+aapt dump badging apps/VRSetting_201603021535.apk
+adb shell am start -an com.android.testframerate/.TestFramerateActivity
+adb shell am start -an com.android.gldual/.GLDualActivity
+```

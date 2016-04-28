@@ -47,6 +47,36 @@ cd driver
 make -C <kernel_build_dir> M=`pwd` ARCH=arm CROSS_COMPILE=<...> modules
 
 ```  
+patch for successful compile gator
+```
+diff --git a/driver/gator_events_mali_midgard_hw.c b/driver/gator_events_mali_midgard_hw.c
+index 2805685..1ef4bb7 100644
+--- a/driver/gator_events_mali_midgard_hw.c
++++ b/driver/gator_events_mali_midgard_hw.c
+@@ -41,7 +41,7 @@
+ #endif
+ 
+ #if !defined(CONFIG_MALI_GATOR_SUPPORT)
+-#error CONFIG_MALI_GATOR_SUPPORT is required for GPU activity and software counters
++//#error CONFIG_MALI_GATOR_SUPPORT is required for GPU activity and software counters
+ #endif
+ 
+ #include "gator_events_mali_common.h"
+diff --git a/driver/mali_midgard.mk b/driver/mali_midgard.mk
+index 101d0a8..a003ebd 100644
+--- a/driver/mali_midgard.mk
++++ b/driver/mali_midgard.mk
+@@ -7,7 +7,8 @@ EXTRA_CFLAGS += -DMALI_USE_UMP=1 \
+                 -DMALI_CUSTOMER_RELEASE=1 \
+                 -DMALI_UNIT_TEST=0 \
+                 -DMALI_BACKEND_KERNEL=1 \
+-                -DMALI_NO_MALI=0
++                -DMALI_NO_MALI=0 \
++               -DMALI_GCC_WORKAROUND_MIDCOM_4598=0
+ 
+ DDK_DIR ?= .
+
+```
 ## Building the gator daemon
 ```
 mv daemon jni

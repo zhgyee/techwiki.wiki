@@ -238,3 +238,32 @@ make -f Makefile_aarch64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_PATH
 ```
 
 #trace info
+
+#sys control
+```
+adb shell cat /sys/class/devfreq/exynos7-devfreq-int/available_frequencies
+100000 200000 266000 334000 400000 500000 510000 520000 530000 540000 550000 560000
+
+
+adb shell cat /sys/class/devfreq/exynos7-devfreq-int/min_freq
+
+adb shell echo 550000 > /sys/class/devfreq/exynos7-devfreq-int/min_freq
+
+cd /sys/devices/system
+adb shell echo 4 > /sys/devices/system/march-hotplug/cl0_min_num
+echo 4 > cl1_min_num
+
+/sys/devices/system/cpu
+cat /sys/devices/10060000.tmu/curr_temp//0-bigcore 2-gpu
+
+cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq
+
+
+
+
+```
+
+#service
+```
+setprop ctl.start boost_perf
+```
