@@ -120,6 +120,8 @@ Yes, scissor test can be faster can stencil because it's a simple accept/reject 
 
 So putting all of that together you can see why scissor test exists. It gives you the ability to constrain per-fragment ops to a rectangular portion of the screen, but without actually modifying the current viewport transform.
 
+GPU will discard the fragments outside the scissor rectangle and draw nothing. With the assumption that the buffer was fully glCleared, and, no need to readback the previous frame.
+
 # Reference #
 
 [简明教程，适合入门](http://open.gl/)
