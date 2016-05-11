@@ -3,7 +3,33 @@
 
 
 #3D Graphics Rendering Pipeline
-![3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+![RenderingPipeline](https://www.opengl.org/wiki_132/images/RenderingPipeline.png)
+
+[Rendering_Pipeline_Overview](https://www.opengl.org/wiki/Rendering_Pipeline_Overview)
+
+[3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+
+The OpenGL rendering pipeline works in the following order:
+* Prepare vertex array data, and then render it
+* Vertex Processing:
+ * Each vertex is acted upon by a Vertex Shader. Each vertex in the stream is processed in turn into an output vertex.
+ * Optional primitive tessellation stages.
+ * Optional Geometry Shader primitive processing. The output is a sequence of primitives.
+* Vertex Post-Processing, the outputs of the last stage are adjusted or shipped to different locations.
+ * Transform Feedback happens here.
+ * Primitive Clipping,
+ * the perspective divide, 
+ * and the viewport transform to window space.
+* Primitive Assembly
+* Scan conversion and primitive parameter interpolation, which generates a number of Fragments.
+* A Fragment Shader processes each fragment. Each fragment generates a number of outputs.
+* Per-Sample_Processing:
+ * Scissor Test
+ * Stencil Test
+ * Depth Test
+ * Blending
+ * Logical Operation
+ * Write Mask
 
 ##vertex processing
 ![Coordinates Transformation](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_CoordTransform.png)
