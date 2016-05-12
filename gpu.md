@@ -21,4 +21,43 @@ Pipeline Throttling
 
 [The Mali GPU: An Abstract Machine, Part 1 - Frame Pipelining](https://community.arm.com/groups/arm-mali-graphics/blog/2014/02/03/the-mali-gpu-an-abstract-machine-part-1)
 ##Tile-based rendering
-##Shader core architecture
+##Shader core architecture\
+
+#GPU metrics
+##Pixel Rate
+Pixel rate is the maximum amount of pixels the GPU could possibly write to the local memory in one second, measured in millions of pixels per second. The actual pixel output rate also depends on quite a few other factors, most notably the memory bandwidth - the lower the memory bandwidth is, the lower the ability to get to the maximum fill rate.
+
+The is calculated by multiplying the number of ROPs (Raster Operations Pipelines - aka Render Output Units) by the the core clock speed.
+
+Render Output Units : The pixel pipelines take pixel and texel information and process it, via specific matrix and vector operations, into a final pixel or depth value. The ROPs perform the transactions between the relevant buffers in the local memory.
+
+Importance : **Higher the pixel rate, higher is the screen resolution of the GPU**.
+
+##Texel Rate
+A texture element is the fundamental unit of texture space (a tile of 3D object surface).
+
+Texel rate is the maximum number of texture map elements (texels) that can be processed per second. It is measured in millions of texels in one second
+
+This is calculated by multiplying the total number of texture units by the core speed of the chip.
+
+Texture Mapping Units : Textures need to be addressed and filtered. This job is done by TMUs that work in conjunction with pixel and vertex shader units. It is the TMU's job to apply texture operations to pixels.
+
+Importance : **Higher the texel rate, faster the game renders displays demanding games fluently**.
+
+* A pixel is the fundamental unit of screen space.
+* A texel, or texture element (also texture pixel) is the fundamental unit of texture space.
+
+##GFLOPS
+
+Floating point operations per second (FLOPS) are increasingly becoming a critical parameter for mobile GPUs when it comes to graphics and compute performance. The FLOPS metric indicates the number crunching ability of a graphics processor and can be compared to the million instructions per second (MIPS) that a CPU can deliver.
+
+FLOPS determine ALU shader complexity level and usually impact several elements related to rendering a scene: the complexity of animation and lighting, the complexity of pixel shading, image quality and user experience.
+
+##Triangles Per Second
+三角形输出率：单位是兆/秒，三角形输出率越高，输出率越大，在大型3D应用中越流畅。
+三角形输出率主要负责描绘图形，也就是建立图形的模形；像素填充率主要负责把绘出的图形填充颜色。
+三角形生成率在目前的安卓应用中并不重要，我们目前还没有看到哪个游戏或UI的帧率被限制在三角形生成率，即使是在275MHZ 30M tri/s的参考平台。尤其在分辨率不断提高，从WVGA到QHD到720P、1080P已成为主流，主要需要的是像素处理能力的提高，而非三角形(顶点)处理的能力，因为行动游戏设计的趋势是用每个像素点上的效果(用SHADER来做)来产生场景的”复杂度”，过多的三角形，带寛的需求在行动平台上目前是无法满足的。
+
+Todays graphics APIs don't really care how many triangles you use(triangle data are stored in buffers on the GPU and the API only sends a buffer id to the GPU, it doesn't matter if it is 1 triangle or 1 billion triangles from the APIs point of view). (The APIs care about things like draw calls, state changes, etc).
+ 
+a modern GPU can handle several billion triangles per second in theory. in practice a few hundred million per second shouldn't be a problem in the normal case.
