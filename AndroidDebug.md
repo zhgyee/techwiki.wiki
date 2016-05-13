@@ -11,3 +11,15 @@ D | 不可中断的睡眠
 Z | 退出状态,作为僵尸进程等待回收
 X | 退出状态,即将被回收
 T | 暂停或跟踪状态
+
+#dump process info
+The easiest way is with DDMS, or the ADT plugin in Eclipse. See http://developer.android.com/tools/debugging/ddms.html for basic instructions. In short, go into the Device view, select the application you're interested in, make sure thread updates are enabled, and switch to the Threads view. You will get a live-updated list of threads in that process. Double-clicking on a thread will grab a snapshot of the current stack state.
+```
+% adb shell ps | grep android.calendar
+u0_a6     2596  127   912804 48296 ffffffff b6f62c10 S com.google.android.calendar
+[ 2596 is the process ID ]
+% adb shell kill -3 2596
+```
+The logcat output will say something like:
+
+I/dalvikvm( 2596): Wrote stack traces to '/data/anr/traces.txt'
