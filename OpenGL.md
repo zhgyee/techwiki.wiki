@@ -135,6 +135,13 @@ if( gl_TexCoord[0].q>0.0 )
 [Projective Texture Mapping](http://www.ozone3d.net/tutorials/glsl_texturing_p08.php)
 
 [OpenGL 4.0 GLSL 实现 投影纹理映射（Projective Texture Mapping）](http://blog.csdn.net/zhuyingqingfen/article/details/19331721)
+
+#透视收缩
+![](http://img.blog.csdn.net/20150514145737857?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvemh1eWluZ3FpbmdmZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
+
+齐次裁剪空间坐标系（范围  -1<=x <=1,-1<=y<=1,-1<=z <=1, )是左手坐标系，为什么？ 其实也很好理解，如上图 ， A和B点经过投影变换后其x坐标是一样的（不再是投影平截体中的那种相对关系）， 而近裁剪面上的点的z坐标经过投影变换后变为-1 ， 而远裁剪面上的z坐标为1 ，所以齐次裁剪空间坐标系的z轴的正方向正好和相机坐标系中的z轴正方向是相反的。
+经过透视投影后，每个顶点的x和y坐标还要除以其z坐标，这个除法是产生透视收缩的方法。
+
 # Reference #
 
 [简明教程，适合入门](http://open.gl/)
