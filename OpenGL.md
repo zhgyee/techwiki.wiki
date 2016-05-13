@@ -122,6 +122,19 @@ So putting all of that together you can see why scissor test exists. It gives yo
 
 GPU will discard the fragments outside the scissor rectangle and draw nothing. With the assumption that the buffer was fully glCleared, and, no need to readback the previous frame.
 
+#texture2DProj
+The texture2DProj() allows us to directly exploit the projected textures coordinates stored in gl_TexCoord[0]. The call to texture2DProj() could be remplaced by a call to texture2D() but in that case we have to divide the {s, t} coordinates by the {q} one as the following code shows it:
+```
+if( gl_TexCoord[0].q>0.0 )
+{
+  vec2 projCoords = gl_TexCoord[0].st / gl_TexCoord[0].q;
+  vec4 ProjMapColor = texture2D(projMap, projCoords);
+  final_color += ProjMapColor*lambertTerm;			
+}
+```
+[Projective Texture Mapping](http://www.ozone3d.net/tutorials/glsl_texturing_p08.php)
+
+[OpenGL 4.0 GLSL 实现 投影纹理映射（Projective Texture Mapping）](http://blog.csdn.net/zhuyingqingfen/article/details/19331721)
 # Reference #
 
 [简明教程，适合入门](http://open.gl/)
