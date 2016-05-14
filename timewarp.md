@@ -23,6 +23,27 @@ So I think it is still possible.
 * Transform texture point from 3D to 2D 
 `oTexCoord = vec2( proj.x * projIZ, proj.y * projIZ )`
 
+Points on the screen are mapped by a distortion correction
+function into ( TanX, TanY, 1, 1 ) vectors that are transformed
+by this matrix to get ( S, T, Q, _ ) vectors that are looked
+up with texture2dproj() to get texels.
+
+`( S, T, Q, _ ) = (0.5f*x/tanHalfFov+0.5, 0.5f*y/tanHalfFov+0.5, 1.0f, 0.0f)`
+```
+inline ovrMatrix4f TanAngleMatrixFromFov( const float fovDegrees )
+{
+	const float tanHalfFov = tanf( 0.5f * fovDegrees * ( M_PI / 180.0f ) );
+	const ovrMatrix4f tanAngleMatrix =
+	{ {
+		{ 0.5f / tanHalfFov, 0.0f, -0.5f, 0.0f },
+		{ 0.0f, 0.5f / tanHalfFov, -0.5f, 0.0f },
+		{ 0.0f, 0.0f, -1.0f, 0.0f },
+		{ 0.0f, 0.0f, -1.0f, 0.0f }
+	} };
+	return tanAngleMatrix;
+}
+```
+
 vrlib shader
 ```
 uniform mediump mat4 Mvpm;
