@@ -23,6 +23,8 @@ info proc mapping #显示当前进程map地址
 list func line #列出代码
 up n #frame向上移n个
 down n #frame向下移n个
+thread apply all bt            //打印每一个线程当前的函数调用栈
+thread id //switch to thread, id is first col
 ```
 
 #GDBClient调试远程程序

@@ -28,3 +28,14 @@ make showcommands
 Android develop上关于Android.mk的常量都做了详细介绍：
 
 http://www.kandroid.org/online-pdk/guide/build_cookbook.html
+
+#add so for release 
+```
+device/samsung/avl7420/full_avl7420.mk
+
+```
+
+#system setting
+```
+frameworks/base/packages/SettingsProvider/res/values/defaults.xml
+```

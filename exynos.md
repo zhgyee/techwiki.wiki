@@ -219,17 +219,24 @@ OUT_DIR="$ROOT_DIR/out/target/product/$PRODUCT_BOARD"
 OUT_HOSTBIN_DIR="$ROOT_DIR/vendor/samsung_slsi/script"
 KERNEL_CROSS_COMPILE_PATH="$ROOT_DIR/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android-"
 DEVICE_DIR="$ROOT_DIR/device/samsung/avl7420/"
-make -j ARCH=arm64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_PATH avl7420_truly_dualdisp_defconfig
-make -j ARCH=arm64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_PATH menuconfig
-cp .config arch/arm64/configs/avl7420_truly_dualdisp_defconfi
+make  avl7420_truly_dualdisp_defconfig
+make menuconfig
+cp .config arch/arm64/configs/avl7420_truly_dualdisp_defconfig
 ./build.sh avl7420 kernel
 make -C $ROOT_DIR/kernel M=`pwd` ARCH=arm64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_PATH modules
 
 ```
 ##image burning
 ```
+sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash partition_table out/target/product/avl7420/partition
+sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash bootloader ./bootable/uboot/sd_fuse/isee_image_signed/signed_bootloader
+sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash dtb kernel/arch/arm64/boot/exynos7420-avl7420-codegen.dtb
+
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash kernel kernel/arch/arm64/boot/Image
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash system out/target/product/avl7420/system.img
+sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash ramdisk out/target/product/avl7420/ramdisk-uboot.img 
+sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash userdata out/target/product/avl7420/userdata.img
+sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash cache out/target/product/avl7420/cache.img
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot reboot
 ```
 #
@@ -250,13 +257,17 @@ adb shell cat /sys/class/devfreq/exynos7-devfreq-int/min_freq
 adb shell echo 550000 > /sys/class/devfreq/exynos7-devfreq-int/min_freq
 
 cd /sys/devices/system
-adb shell echo 4 > /sys/devices/system/march-hotplug/cl0_min_num
+adb shell 
+echo 4 > /sys/devices/system/march-hotplug/cl0_min_num
+echo 2 > /sys/devices/system/march-hotplug/cl1_min_num
 echo 4 > cl1_min_num
+
+echo 700 > /sys/devices/14ac0000.mali/clock
 
 /sys/devices/system/cpu
 cat /sys/devices/10060000.tmu/curr_temp//0-bigcore 2-gpu
 
-cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq
+while true; do cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq; sleep 1; done
 
 
 
@@ -266,4 +277,18 @@ cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock 
 #service
 ```
 setprop ctl.start boost_perf
+device/samsung/avl7420/conf/init.avl7420.rc
+```
+#screen panel parameters
+```
+arch/arm64/boot/dts/avl7420-dsim-codegen.dtsi
+```
+#sensor
+```
+/dev/ivr0
+cd /sys/class/invensense/mpu
+echo 7 > gyro_enable //enable sensor
+cat gyro_enable
+cat raw_gyro //gyro data output
+
 ```
