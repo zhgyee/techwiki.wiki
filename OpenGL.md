@@ -3,7 +3,33 @@
 
 
 #3D Graphics Rendering Pipeline
-![3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+![RenderingPipeline](https://www.opengl.org/wiki_132/images/RenderingPipeline.png)
+
+[Rendering_Pipeline_Overview](https://www.opengl.org/wiki/Rendering_Pipeline_Overview)
+
+[3D Graphics Rendering Pipeline](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png)
+
+The OpenGL rendering pipeline works in the following order:
+* Prepare vertex array data, and then render it
+* Vertex Processing:
+ * Each vertex is acted upon by a Vertex Shader. Each vertex in the stream is processed in turn into an output vertex.
+ * Optional primitive tessellation stages.
+ * Optional Geometry Shader primitive processing. The output is a sequence of primitives.
+* Vertex Post-Processing, the outputs of the last stage are adjusted or shipped to different locations.
+ * Transform Feedback happens here.
+ * Primitive Clipping,
+ * the perspective divide, 
+ * and the viewport transform to window space.
+* Primitive Assembly
+* Scan conversion and primitive parameter interpolation, which generates a number of Fragments.
+* A Fragment Shader processes each fragment. Each fragment generates a number of outputs.
+* Per-Sample_Processing:
+ * Scissor Test
+ * Stencil Test
+ * Depth Test
+ * Blending
+ * Logical Operation
+ * Write Mask
 
 ##vertex processing
 ![Coordinates Transformation](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_CoordTransform.png)
@@ -83,7 +109,38 @@ Pixels refers to the dots on the display, which are aligned in a 2-dimensional g
 In order to produce the grid-aligned pixels for the display, the rasterizer of the graphics rendering pipeline, as its name implied, takes each input primitive and perform raster-scan to produce a set of grid-aligned fragments enclosed within the primitive. A fragment is 3-dimensional, with a `(x, y, z)` position. The (x, y) are aligned with the 2D pixel-grid. The z-value (not grid-aligned) denotes its depth. The z-values are needed to capture the relative depth of various primitives, so that the occluded objects can be discarded (or the alpha channel of transparent objects processed) in the output-merging stage.
 Fragments are produced via interpolation of the vertices. Hence, a fragment has all the vertex's attributes such as color, fragment-normal and texture coordinates.
 
+#glViewport vs glScissor
+They operate at two completely different parts of the graphics pipeline.
 
+glViewport actually specifies a transformation, and it's a transformation that happens after the vertex shader but before the fragment shader. If it helps to see where it conceptually fits in, think in terms of it being part of the transforms that are used to get your vertex data from world space to screen space (i.e. it's relatively closely related to modelview and projection).
+
+Scissor test happens after the fragment shader, together with all of the other per-fragment operations that happen at that time, such as blending, depth/stencil, etc. When a fragment is tested by the scissor test, it has therefore already been through the viewport transformation.
+
+Yes, scissor test can be faster can stencil because it's a simple accept/reject based on a fragment's screen space coords, whereas stencil needs to compare with the current value in the stencil buffer, possibly increment or decrement that current value, also take into account the results of the depth test, and so on.
+
+So putting all of that together you can see why scissor test exists. It gives you the ability to constrain per-fragment ops to a rectangular portion of the screen, but without actually modifying the current viewport transform.
+
+GPU will discard the fragments outside the scissor rectangle and draw nothing. With the assumption that the buffer was fully glCleared, and, no need to readback the previous frame.
+
+#texture2DProj
+The texture2DProj() allows us to directly exploit the projected textures coordinates stored in gl_TexCoord[0]. The call to texture2DProj() could be remplaced by a call to texture2D() but in that case we have to divide the {s, t} coordinates by the {q} one as the following code shows it:
+```
+if( gl_TexCoord[0].q>0.0 )
+{
+  vec2 projCoords = gl_TexCoord[0].st / gl_TexCoord[0].q;
+  vec4 ProjMapColor = texture2D(projMap, projCoords);
+  final_color += ProjMapColor*lambertTerm;			
+}
+```
+[Projective Texture Mapping](http://www.ozone3d.net/tutorials/glsl_texturing_p08.php)
+
+[OpenGL 4.0 GLSL 实现 投影纹理映射（Projective Texture Mapping）](http://blog.csdn.net/zhuyingqingfen/article/details/19331721)
+
+#透视收缩
+![](http://img.blog.csdn.net/20150514145737857?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvemh1eWluZ3FpbmdmZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
+
+齐次裁剪空间坐标系（范围  -1<=x <=1,-1<=y<=1,-1<=z <=1, )是左手坐标系，为什么？ 其实也很好理解，如上图 ， A和B点经过投影变换后其x坐标是一样的（不再是投影平截体中的那种相对关系）， 而近裁剪面上的点的z坐标经过投影变换后变为-1 ， 而远裁剪面上的z坐标为1 ，所以齐次裁剪空间坐标系的z轴的正方向正好和相机坐标系中的z轴正方向是相反的。
+经过透视投影后，每个顶点的x和y坐标还要除以其z坐标，这个除法是产生透视收缩的方法。
 
 # Reference #
 
