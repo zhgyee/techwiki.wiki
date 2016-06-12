@@ -325,3 +325,8 @@ taskset -ap 123
 ```
 setprop debug.sf.showfps 1
 ```
+#RTLogs
+```
+adb shell setprop persist.sys.logcontrol 1
+adb shell reboot
+```
