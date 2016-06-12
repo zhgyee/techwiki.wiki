@@ -231,7 +231,6 @@ make -C $ROOT_DIR/kernel M=`pwd` ARCH=arm64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash partition_table out/target/product/avl7420/partition
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash bootloader ./bootable/uboot/sd_fuse/isee_image_signed/signed_bootloader
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash dtb kernel/arch/arm64/boot/exynos7420-avl7420-codegen.dtb
-
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash kernel kernel/arch/arm64/boot/Image
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash system out/target/product/avl7420/system.img
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash ramdisk out/target/product/avl7420/ramdisk-uboot.img 
@@ -259,18 +258,25 @@ adb shell echo 550000 > /sys/class/devfreq/exynos7-devfreq-int/min_freq
 cd /sys/devices/system
 adb shell 
 echo 4 > /sys/devices/system/march-hotplug/cl0_min_num
-echo 2 > /sys/devices/system/march-hotplug/cl1_min_num
-echo 4 > cl1_min_num
+echo 4 > /sys/devices/system/march-hotplug/cl1_min_num
 
-echo 700 > /sys/devices/14ac0000.mali/clock
+echo 544 > /sys/devices/14ac0000.mali/clock
 
 /sys/devices/system/cpu
-cat /sys/devices/10060000.tmu/curr_temp//0-bigcore 2-gpu
+cat /sys/devices/10060000.tmu/curr_temp
+//0-bigcore 2-gpu
 
-while true; do cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq; sleep 1; done
+while true; do cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq && cat /sys/devices/14ac0000.mali/time_in_state /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
 
+#battery temp & current
+```
+adb shell dmesg  | grep healthd
+cat /sys/class/power_supply/battery/uevent
+```
+#gpu profiling
 
-
+while true; do cat /sys/devices/14ac0000.mali/time_in_state /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
+while true; do cat /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
 
 ```
 
@@ -291,4 +297,13 @@ echo 7 > gyro_enable //enable sensor
 cat gyro_enable
 cat raw_gyro //gyro data output
 
+```
+#bind core
+```
+taskset -ap 123
+```
+
+#graphic
+```
+setprop debug.sf.showfps 1
 ```

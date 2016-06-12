@@ -39,6 +39,20 @@ VrActivity
 		hmdInfo.eyeTextureFov[0] = 92.0f;
 		hmdInfo.eyeTextureFov[1] = 92.0f;
 ```
+##distortion parameters
+```
+hmdInfo.lens.K[0]                          = 1.0f;
+hmdInfo.lens.K[1]                          = 1.0128;//1.029f;
+hmdInfo.lens.K[2]                          = 1.0286;//1.0565f;
+hmdInfo.lens.K[3]                          = 1.0475;//1.088f;
+hmdInfo.lens.K[4]                          = 1.0697;//1.127f;
+hmdInfo.lens.K[5]                          = 1.0956;//1.175f;
+hmdInfo.lens.K[6]                          = 1.1258;//1.232f;
+hmdInfo.lens.K[7]                          = 1.1610;//1.298f;
+hmdInfo.lens.K[8]                          = 1.2024;//1.375f;
+hmdInfo.lens.K[9]                          = 1.2515;//1.464f;
+hmdInfo.lens.K[10]                         = 1.3107;//1.570f;
+```
 #warp shader
 ##vert shader
 ```

@@ -2,6 +2,13 @@
 
 Add your content here.
 
+#git local key changed
+if ssh-key changes, using the flowing command to amend
+```
+ssh-keygen -t rsa -C zhangyi@xx.cn
+ssh-add
+```
+
 #去除Windows换行符
 Windows的默认换行操作是回车键+换行符，Linux的默认换行操作是换行符。因此，Windows上修改的代码在提交时会多出一个^M字符。
 Git提供了core.autocrlf来控制格式的自动转换。在Windows上checkout时可以自动将Linux格式切换为Windows格式，在checkin时，将格式切换回Linux格式。 
