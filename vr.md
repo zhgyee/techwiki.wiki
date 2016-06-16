@@ -2,6 +2,8 @@
 # VR wiki
 XinReality is a VR and AR Wiki. Our mission is to collect, clarify and consolidate any and every bit of information related to virtual reality and augmented reality. 
 [xinreality](http://xinreality.com/wiki/Category:Terms)
+#VR晕动症
+研究发现，用户之所以会出现晕动症，是因为内耳前庭系统的物理运动信号与虚拟现实设备产生的虚拟运动信号之间的冲突。缩小用户的视场可以帮助减少恶心的情况，但这样会造成沉浸感的损失。而哥伦比亚大学研发出了一个软件，系统会依据实际情况对用户视场进行细微调节，减少两种信号之间的冲突。
 # vr performance
  * There is also a small amount of overhead involved in putting the final output frame together with distortion and TimeWarp (budget for 2 ms)
  * VR rendering throws hardware performance characteristics into sharp relief because every frame must be drawn twice, once for each eye.That means that some of the most expensive parts of the graphics pipeline cost twice as much time in VR as they would in a flat game.
