@@ -1,4 +1,11 @@
-
+#VR latency
+VR设备的时延主要取决于四大因素：
+ * 显示延时
+  * 帧间延时---提高刷新率
+  * 帧内延时---降低屏幕响应时间、降低余晖
+ * 计算延时
+ * 传输延时
+ * 传感器延时
 # VR wiki
 XinReality is a VR and AR Wiki. Our mission is to collect, clarify and consolidate any and every bit of information related to virtual reality and augmented reality. 
 [xinreality](http://xinreality.com/wiki/Category:Terms)
