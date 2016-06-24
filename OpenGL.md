@@ -142,6 +142,15 @@ if( gl_TexCoord[0].q>0.0 )
 齐次裁剪空间坐标系（范围  -1<=x <=1,-1<=y<=1,-1<=z <=1, )是左手坐标系，为什么？ 其实也很好理解，如上图 ， A和B点经过投影变换后其x坐标是一样的（不再是投影平截体中的那种相对关系）， 而近裁剪面上的点的z坐标经过投影变换后变为-1 ， 而远裁剪面上的z坐标为1 ，所以齐次裁剪空间坐标系的z轴的正方向正好和相机坐标系中的z轴正方向是相反的。
 经过透视投影后，每个顶点的x和y坐标还要除以其z坐标，这个除法是产生透视收缩的方法。
 
+#glGetIntegerv
+通过glGetIntegerv可以获取到gl current state
+```
+  //Save current state
+  GLint previousFBO, previousRenderBuffer, previous_program;
+  glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previousFBO);
+  glGetIntegerv(GL_RENDERBUFFER_BINDING, &previousRenderBuffer);
+  glGetIntegerv(GL_CURRENT_PROGRAM, &previous_program);
+```
 # Reference #
 
 [简明教程，适合入门](http://open.gl/)
