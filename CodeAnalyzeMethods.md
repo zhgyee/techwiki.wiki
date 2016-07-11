@@ -26,3 +26,6 @@ profile工具是要分析运行时性能热点，当然也可以做为代码分�
 #分析方法
 ##systrace+eclipse
 从systrace可以看到一些关键路径点，然后在eclipse中找出关键路径点，并使用call hierarchy查看静态调用栈
+
+##reverse+uml
+通过vp/doxygen生成类图和时序图
