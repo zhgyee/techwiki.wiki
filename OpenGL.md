@@ -151,6 +151,14 @@ if( gl_TexCoord[0].q>0.0 )
   glGetIntegerv(GL_RENDERBUFFER_BINDING, &previousRenderBuffer);
   glGetIntegerv(GL_CURRENT_PROGRAM, &previous_program);
 ```
+#glClear
+
+The application should always call glClear() for every attachment at the start of each render target's rendering sequence, provided that the previous contents of the attachments are not needed, of course. This explicitly tells the driver we do not need the previous state, and thus we avoid reading it back from memory, as well as putting any undefined buffer contents into a defined "clear color" state.
+
+#glInvalidateFramebuffer
+The final requirement placed on the application for efficient use of FBOs in the OpenGL ES API is that it should tell the driver which of the color / depth / stencil attachments are simply transient working buffers, the value of which can be discarded *at the end of rendering the current render pass* . For example, nearly every 3D render will use color and depth, but for most applications the depth buffer is transient and can be safely invalidated. Failure to invalidate the unneeded buffers may result in them being written back to memory, wasting memory bandwidth and increasing energy consumption of the rendering process.    
+  Therefore transient buffers in frame N should be indicated by calling glInvalidateFramebuffer() before unbinding the FBO in frame N.
+
 # Reference #
 
 [简明教程，适合入门](http://open.gl/)
