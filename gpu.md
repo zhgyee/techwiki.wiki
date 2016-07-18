@@ -10,9 +10,14 @@ In fact, CPs are (afaik) a micro-processors embedded into the GPU capable of doi
 #GPU Render model
 ##The CPU-GPU rendering pipeline
 
-* glDraw function — commonly called a draw call — to trigger the actual drawing operation
-* eglSwapBuffers - 
-The logical rendering pipeline for Mali is therefore a three-stage pipeline of: CPU processing, geometry processing, and fragment processing stages.
+* glDraw function — commonly called a draw call 
+* eglSwapBuffers -— to trigger the actual drawing operation
+
+The logical rendering pipeline for Mali is therefore a three-stage pipeline of: 
+* CPU processing, 
+* geometry processing, and 
+* fragment processing stages.
+
 ![Mali pipeline](https://community.arm.com/servlet/JiveServlet/downloadImage/38-2755-6950/gles-mali.png)
 Pipeline Throttling
 
@@ -21,7 +26,25 @@ Pipeline Throttling
 
 [The Mali GPU: An Abstract Machine, Part 1 - Frame Pipelining](https://community.arm.com/groups/arm-mali-graphics/blog/2014/02/03/the-mali-gpu-an-abstract-machine-part-1)
 ##Tile-based rendering
-##Shader core architecture\
+```
+    foreach( tile )  
+         foreach( primitive in tile )  
+              foreach( fragment in primitive in tile )  
+                    render fragment  
+```
+![Tile base rendering](https://community.arm.com/servlet/JiveServlet/downloadImage/38-2804-7079/model-tbr.png)
+
+##Shader core architecture
+###The Tripipe
+* arithmetic operations
+* memory load/store and varying access
+* texture access
+
+There is one load/store and one texture pipe per shader core, but the number of arithmetic pipelines can vary depending on which GPU you are using; most silicon shipping today will have two arithmetic pipelines, but GPU variants with up to four pipelines are also available.
+
+###Arithmetic Pipeline
+###Texture Pipeline
+###Load/Store Pipeline
 
 #GPU metrics
 ##Pixel Rate
@@ -74,3 +97,32 @@ Making a single draw call with two triangles is cheap, but if you submit too lit
 There are some real costs with making draw calls, it requires setting up a bunch of state (which set of vertices to use, what shader to use and so on), and state changes have a cost both on the hardware side (updating a bunch of registers) and on the driver side (validating and translating your calls that set state).
 
 But the main cost of draw calls only apply if each call submits too little data, since this will cause you to be CPU-bound, and stop you from utilizing the hardware fully.
+
+##GPU Limits
+ 
+Based on this simple model it is possible to outline some of the fundamental properties underpinning the GPU performance.
+ 
+The GPU can issue one vertex per shader core per clock
+The GPU can issue one fragment per shader core per clock
+The GPU can retire one pixel per shader core per clock
+We can issue one instruction per pipe per clock, so for a typical shader core we can issue four instructions in parallel if we have them available to run
+We can achieve 17 FP32 operations per A-pipe
+One vector load, one vector store, or one vector varying per LS-pipe
+One bilinear filtered texel per T-pipe
+The GPU will typically have 32-bits of DDR access (read and write) per core per clock [configurable]
+If we scale this to a Mali-T760 MP8 running at 600MHz we can calculate the theoretical peak performance as:
+```
+Fillrate:
+  8 pixels per clock = 4.8 GPix/s
+  That's 2314 complete 1080p frames per second!
+Texture rate:
+  8 bilinear texels per clock = 4.8 GTex/s
+  That's 38 bilinear filtered texture lookups per pixel for 1080p @ 60 FPS!
+Arithmetic rate:
+  17 FP32 FLOPS per pipe per core = 163 FP32 GFLOPS
+  That's 1311 FLOPS per pixel for 1080p @ 60 FPS!
+Bandwidth:
+  256-bits of memory access per clock = 19.2GB/s read and write bandwidth1.
+  That's 154 bytes per pixel for 1080p @ 60 FPS!
+```
+[ref](https://community.arm.com/groups/arm-mali-graphics/blog/2014/03/12/the-mali-gpu-an-abstract-machine-part-3--the-shader-core)
