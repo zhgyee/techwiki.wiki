@@ -1,5 +1,6 @@
 #bandwidth
-The power consumed reading or writing to an external DRAM will vary with system design, but it can easily be around 120mW for each 1GByte/s of bandwidth provided.
+The power consumed reading or writing to an external DRAM will vary with system design, but it can easily be around 120mW for each 1GByte/s of bandwidth provided.    
+Internal memory accesses are approximately an order of magnitude less energy intensive than this.
 [ref](https://community.arm.com/groups/arm-mali-graphics/blog/2014/02/20/the-mali-gpu-an-abstract-machine-part-2)
 
 #A53
