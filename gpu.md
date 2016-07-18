@@ -33,6 +33,8 @@ Pipeline Throttling
                     render fragment  
 ```
 ![Tile base rendering](https://community.arm.com/servlet/JiveServlet/downloadImage/38-2804-7079/model-tbr.png)
+    
+![](https://community.arm.com/servlet/JiveServlet/downloadImage/38-1250-2447/blogentry-107443-038928000+1345199199_thumb.png)
 
 ##Shader core architecture
 ###The Tripipe
