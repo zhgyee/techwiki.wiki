@@ -16,3 +16,6 @@ frame was clearly defined on the OLED display, whereas the vertical and horizont
 Note that the image appearing on the LCD screen is delayed by two to three frames relative to that on the OLED display
 ![Figure 21](http://jov.arvojournals.org/data/Journals/JOV/932812/i1534-7362-13-7-6-f21.jpeg)
 [ref](http://jov.arvojournals.org/article.aspx?articleid=2121657)
+
+#响应时间跟像素色彩关系比较大
+a change from black to dark brown may take 5ms but a larger change in color from black to white may take 20ms.
