@@ -1,7 +1,10 @@
 # Introduction #
 
 Add your content here.
-
+#checkout remote branch
+```
+git checkout -f --track remotes/origin/amoled
+```
 #git local key changed
 if ssh-key changes, using the flowing command to amend
 ```

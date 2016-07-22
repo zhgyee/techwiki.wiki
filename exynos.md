@@ -266,8 +266,15 @@ echo 544 > /sys/devices/14ac0000.mali/clock
 /sys/devices/system/cpu
 cat /sys/devices/10060000.tmu/curr_temp
 //0-bigcore 2-gpu
-
+#7420
+```
 while true; do cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq && cat /sys/devices/14ac0000.mali/time_in_state /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
+```
+#8890
+```
+while true; do cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/17000010.devfreq_mif/cur_freq && cat /sys/class/devfreq/17000020.devfreq_int/cur_freq && cat /sys/class/devfreq/17000030.devfreq_disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq && cat /sys/devices/14ac0000.mali/time_in_state /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
+```
+while true; do cat /sys/devices/10060000.tmu/curr_temp /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
 
 #battery temp & current
 ```

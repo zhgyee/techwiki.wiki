@@ -11,3 +11,11 @@
 http://lee_3do.leanote.com/post/SurfaceFlinger%E7%9A%84dump%E4%BF%A1%E6%81%AF%E8%AF%A6%E8%A7%A3
 
 http://blog.csdn.net/lee_3do/article/details/43016299
+
+#transaction
+```
+SurfaceFlinger::onTransact
+SurfaceFlinger::setTransactionState
+SurfaceFlinger::setClientStateLocked
+
+```

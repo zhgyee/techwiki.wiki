@@ -29,7 +29,7 @@ ln -s /system/lib64/egl/libGLES_mgd.so /system/lib64/egl/libGLES.so
 ```
 the name of the application that should be traced should have its name written in 
 ```
-echo com.idsee.ar > /system/lib/egl/processlist.cfg
+echo com.arm.malideveloper.vrsdk.armvr > /system/lib/egl/processlist.cfg
 chmod 666 /system/lib/egl/processlist.cfg
 
 chmod 777 /system/bin/mgddaemon
