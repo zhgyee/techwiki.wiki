@@ -1,3 +1,6 @@
+#col edit mode
+shift + right mouse key
+
 # package control
 
 https://packagecontrol.io/installation
@@ -8,3 +11,4 @@ https://packagecontrol.io/packages/Markdown%20Preview
 
 # markdown editing
 https://packagecontrol.io/packages/MarkdownEditing
+
