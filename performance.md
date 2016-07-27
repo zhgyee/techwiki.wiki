@@ -1,3 +1,34 @@
+#Busybox Performance Monitoring
+* iostat reports CPU, disk I/O, and NFS statistics.
+* vmstat reports virtual memory statistics.
+* mpstat reports processors statictics.
+
+##iostat
+```
+iostat -c //Display only cpu statistics
+iostat -d //Display only disk I/O statistics
+iostat -n //Display only network statistics
+iostat -m //Display I/O data in MB/second
+iostat -p sda //Display I/O statistics only for a device
+iostat 2 //Execute Every x seconds (for y number of times)
+iostat 2 3 //To execute every 2 seconds for a total of 3 times, do the following.
+```
+##vmstat
+vmstat by default will display the memory usage (including swap) 
+```
+vmstat -a //Display active and inactive memory
+vmstat -f //Display number of forks since last boot
+vmstat 2 10 //To execute every 2 seconds for 10 times, 
+vmstat -m //Display slab info
+vmstat -s // Display statistics in a table format
+vmstat -S m //Display in MB
+```
+##mpstat
+```
+mpstat -A //displays all the information that can be displayed by the mpstat 
+mpstat -P ALL //Display CPU statistics of individual CPU (or) Core
+```
+
 #net performance
 
 [Understanding Application Performance on the Network](http://apmblog.dynatrace.com/2014/09/05/understanding-application-performance-on-the-network-conclusion/)
