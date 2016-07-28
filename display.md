@@ -1,3 +1,7 @@
+#PPI
+Samsung 2.5K Quad HD 2560x1440 Display, Rendering with 577 pixels per inch (ppi)    
+AUO 2160x1200 434ppi
+
 #AMOLED余晖问题
 OLED的屏需要让供应商去做插黑，才能解决余辉问题
 #raster scan
