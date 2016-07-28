@@ -1,3 +1,8 @@
+#TOP在big.Little下的含义(exynos 7420 example)
+* x线程是绑定在小核上的，通过top看到的是小核上的使用率，不能与大核上的直接对比，CPU使用率只是一个时间统计，而大核的性能在同频率下是小核的2倍。
+* 将x线程移到大核上，则CPU占用率只有1%不到。
+* 小核的功耗远比大核低，所以小核高CPU使用率对功耗的贡献是不大的。
+
 #Busybox Performance Monitoring
 * iostat reports CPU, disk I/O, and NFS statistics.
 * vmstat reports virtual memory statistics.
