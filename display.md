@@ -4,6 +4,7 @@ AUO 2160x1200 434ppi
 
 #AMOLED余晖问题
 OLED的屏需要让供应商去做插黑，才能解决余辉问题
+因为像素从黑到白的响应时间最长，所以拖影和余晖问题取决于此最长响应时间。
 #raster scan
 the raster scan reflects the order in which pixel data is scanned out of the graphics adapter and into the display. There’s no reason that the scan-in has to proceed in that particular order, but on most devices that’s what it does, although there are variants like scanning columns rather than rows, scanning each pair of lines in opposite directions, or scanning from the bottom up. If you could see events that happen on a scale of milliseconds (and, as we’ll see shortly, under certain circumstances you can), you would see pixel updates crawling across the screen in raster scan order, from left to right and top to bottom.
 
