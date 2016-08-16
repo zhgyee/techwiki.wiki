@@ -1,6 +1,12 @@
 # Introduction #
+#sudo sub command not found
+The other solutions I've seen here so far are based on some system definitions, but it's in fact possible to have sudo use the current PATH (with the env command) and/or the rest of the environment (with the -E option) just by invoking it right:
+```
+sudo -E env "PATH=$PATH" <command> [arguments]
+In fact, one can make an alias out of it:
 
-Add your content here.
+alias mysudo='sudo -E env "PATH=$PATH"'
+```
 
 #Find source file
 `find . -name \*.h -print -o -name \*.cpp -print`
