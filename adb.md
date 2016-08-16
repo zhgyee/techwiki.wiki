@@ -1,3 +1,19 @@
+#adb over tcp
+```
+su
+#Set the port number for adbd
+setprop service.adb.tcp.port 5555
+
+#Run the adbd daemon *again* instead of doing stop/start, so there
+#are two instances of adbd running.
+adbd &
+
+#Set the port back to USB, so the next time ADB is started it's
+#on USB again.
+setprop service.adb.tcp.port -1
+
+exit
+```
 # adb 设备发现
 1. 在.android/adb_usb.ini文件中加上0x1782
 2. 添加/etc/udev/rules.d/51-android.rules文件，内容为
