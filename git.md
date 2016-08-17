@@ -1,6 +1,11 @@
 # Introduction #
 
-Add your content here.
+#apply patch
+cd到patch相应的目录，执行下面命令打上补丁，如果有冲突则解决冲突。
+```
+git am -3 *.patch
+git am --continue
+```
 #checkout remote branch
 ```
 git checkout -f --track remotes/origin/amoled
