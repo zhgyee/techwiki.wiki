@@ -1,7 +1,32 @@
 # Introduction #
-
+#gitconfig
+在~/.gitconfig下加入下面快捷命令
+```
+[alias]
+    br = branch
+    aa = add --all
+    bv = branch -vv
+    ba = branch -ra
+    bd = branch -d
+    ca = commit --amend
+    cb = checkout -b
+    cm = commit -a --amend -C HEAD
+    ci = commit
+    co = checkout
+    di = diff
+    ll = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat
+    ld = log --pretty=format:"%C(yellow)%h\\ %C(green)%ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short --graph
+    ls = log --pretty=format:"%C(green)%h\\ %C(yellow)[%ad]%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=relative
+    mm = merge --no-ff
+    st = status --short --branch
+    tg = tag -a 
+    pu = push --tags
+    un = reset --hard HEAD  
+    uh = reset --hard HEAD^
+```
 #apply patch
 cd到patch相应的目录，执行下面命令打上补丁，如果有冲突则解决冲突。
+如果am打不入，则在当前目录下新建git仓，并提交原始代码，再使用git apply --reject打入
 ```
 git am -3 *.patch
 git am --continue
