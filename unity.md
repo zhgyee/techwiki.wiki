@@ -1,3 +1,5 @@
+#MonoBehaviour
+A script makes its connection with the internal workings of Unity by implementing a class which derives from the built-in class called MonoBehaviour. You can think of a class as a kind of blueprint for creating a new Component type that can be attached to GameObjects. Each time you *attach a script component to a GameObject*, it creates a new instance of the object defined by the blueprint. The name of the class is taken from the name you supplied when the file was created. The class name and file name must be the same to enable the script component to be attached to a GameObject.
 
 #WaitForEndOfFrame
 Waits until the end of the frame after all cameras and GUI is rendered, just before displaying the frame on screen.
