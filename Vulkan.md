@@ -35,3 +35,8 @@ vkCmdPipelineBarrier inserts a barrier, and it roughly does the following in som
 * It invalidates cache lines that were flushed into GPU memory.
 * It stalls a part of a pipeline until the cache lines are flushed.
 * On images it chooses the a new cache layout for the image, to match how the subsequent operations need it.
+
+#ref
+[vulkan api overview](http://boxbase.org/entries/2016/feb/29/vulkan-api-overview-2/)    
+[Synchronization for Vulkan: Fences, Semaphores, Events, Barriers](http://www.openvulkan.com/2016/03/24/synchronization-for-vulkan-fences-semaphores-events-barriers/)    
+[Vulkan in 30 minutes](https://renderdoc.org/vulkan-in-30-minutes.html#)    
