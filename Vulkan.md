@@ -14,5 +14,24 @@ Presentation-->SwapChain--->Surface
 * Events, providing a finer-grained synchronization primitive which can be signaled at command level granularity by both device and host, and can be waited upon by either. Events represent a fine-grained synchronization primitive that can be used to gauge progress through a sequence of commands executed on a queue by Vulkan.
 * Barriers, providing execution and memory synchronization between sets of commands.
 
+* Fences are GPU to CPU syncs.
+* Semaphores are GPU to GPU syncs, they are used to sync queue submissions (on the same or different queues).
+* Events are more general, reset and checked on both CPU and GPU.
+* Barriers are used for synchronization inside a command buffer.
+
 #vkQueueWaitIdle 
-vkQueueWaitIdle is equivalent to submitting a fence to a queue and waiting with an infinite timeout for that fence to signal.    To wait on the host for the completion of outstanding queue operations for a given queue using vkQueueWaitIdle 
+vkQueueWaitIdle is equivalent to submitting a fence to a queue and waiting with an infinite timeout for that fence to signal.    
+To wait on the host for the completion of outstanding queue operations for a given queue using vkQueueWaitIdle 
+
+#Barriers
+Barrier has three functions in total:    
+* Synchronization, ensuring that previous dependent work has completed before new work starts.
+* Reformatting, ensuring that data to be read by a unit is in a format that unit understands.
+* Visibility, ensuring that data that might be cached on a particular unit is visible to other units that might want to see it.
+
+vkCmdPipelineBarrier inserts a barrier, and it roughly does the following in some order:
+[ref](http://boxbase.org/entries/2016/mar/7/vulkan-api-overview-3/)
+* It flushes cache lines that have been written.
+* It invalidates cache lines that were flushed into GPU memory.
+* It stalls a part of a pipeline until the cache lines are flushed.
+* On images it chooses the a new cache layout for the image, to match how the subsequent operations need it.
