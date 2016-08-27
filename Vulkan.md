@@ -42,6 +42,10 @@ vkQueueWaitIdle is equivalent to submitting a fence to a queue and waiting with 
 To wait on the host for the completion of outstanding queue operations for a given queue using vkQueueWaitIdle 
 
 #Barriers
+Memory buffer barriers are there if you use GPU to write something into memory buffer while another one is reading from there.
+
+You also want barriers when the host is accessing memory that was written by the GPU. But there's often no need to add a barrier when the host writes into a memory because every command buffer submission does an implicit host-write barrier.
+
 Barrier has three functions in total:    
 * Synchronization, ensuring that previous dependent work has completed before new work starts.
 * Reformatting, ensuring that data to be read by a unit is in a format that unit understands.
