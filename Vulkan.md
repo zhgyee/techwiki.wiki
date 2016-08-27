@@ -61,4 +61,5 @@ vkCmdPipelineBarrier inserts a barrier, and it roughly does the following in som
 #ref
 [vulkan api overview](http://boxbase.org/entries/2016/feb/29/vulkan-api-overview-2/)    
 [Synchronization for Vulkan: Fences, Semaphores, Events, Barriers](http://www.openvulkan.com/2016/03/24/synchronization-for-vulkan-fences-semaphores-events-barriers/)    
-[Vulkan in 30 minutes](https://renderdoc.org/vulkan-in-30-minutes.html#)    
+[Vulkan in 30 minutes](https://renderdoc.org/vulkan-in-30-minutes.html#)   
+[vulkan tutorial](https://vulkan-tutorial.com/) 
