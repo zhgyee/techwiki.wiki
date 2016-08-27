@@ -4,9 +4,27 @@
 #SwapChain
 Presentation-->SwapChain--->Surface
                    |------->VkImage
-#Pipeline State Objects
+#Graphics Pipeline
+Graphics pipeline represents how the renderer itself is configured. It represents the few remaining things that were still fixed-function in graphics pipelines when Vulkan was designed.  
+Pipeline stages:  
+* pStages*stageCount - Here you provide all the shader modules you want your pipeline to use.
+* pVertexInputState - Tells how your vertex data is formatted into attributes.
+* pInputAssemblyState - Tells how vertices are used. Mainly what kind of primitives are assembled from them.
+* pViewportState - The viewport and scissors for rendering.
+* pRasterizationState - Kind of miscellaneous things that did not fit elsewhere.
+* pMultisampleState - Control to multisampling.
+* pColorBlendState - Whether and how blending functions work.
+* layout - pipeline layout for your pipeline
+* renderPass - render pass that your pipeline is supposed to be compatible with.
+
+These fields are optional:
+
+* pTessellationState - If you're doing things with tessellation shaders.
+* pDepthStencilState - If you have a depth or stencil attachment.
+* pDynamicState - If you want to change some things dynamically in the command buffer, rather than have them fixed down in the pipeline.
 
 #RenderPass--The framebuffer env
+Render pass represent a rendering layer. You could imagine it's like a canvas that is being drawn except that it consists of many images. It describes how the framebuffer is drawn during rendering.
 
 #Synchronization
 * Fences, being used to communicate completion of execution of command buffer submissions to queues back to the application.
