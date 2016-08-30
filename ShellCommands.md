@@ -41,3 +41,10 @@ do
 done
 ~     
 ```
+[ref](http://www.cyberciti.biz/faq/bash-for-loop/)
+```
+for (( c=1; c<=5; c++ ))
+do
+   echo "Welcome $c times"
+done
+```
