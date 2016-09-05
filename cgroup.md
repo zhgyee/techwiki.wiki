@@ -33,3 +33,37 @@ root@htc_m8tl:/dev/cpuctl/apps/bg_non_interactive # cat cpu.rt_runtime_us
 即单个逻辑CPU下每一秒可以获得0.7秒的执行时间。
 
 #cpuset
+首先要在内核中打开cgroup/cpuset支持，menuconfig路径为：
+`General setup-->Control Group support-->Cpuset support`
+
+Here is a quick example of how to use cpuset to reserve one cpu for your real-time process on a 4 cpu machine:
+```
+# mkdir /dev/cpuset/rt0
+# echo 0 > /dev/cpuset/rt0/cpus
+# echo 0 > /dev/cpuset/rt0/mems
+# echo 1 > /dev/cpuset/rt0/cpu_exclusive
+# echo $RT_PROC_PID > /dev/cpuset/rt0/tasks
+# mkdir /dev/cpuset/system
+# echo 1-3 > /dev/cpuset/system/cpus
+# echo 0 > /dev/cpuset/system/mems
+# echo 1 > /dev/cpuset/system/cpu_exclusive
+# for pid in $(cat /dev/cpuset/tasks); do /bin/echo $pid > /dev/cpuset/system/tasks; done
+```
+cpu_exclusive 为独占CPU标志，该group独占相应的CPU
+
+A process may be added to a cpuset *(automatically removing it from the cpuset that 
+              previously contained it)* by writing its PID to that cpuset's
+              tasks file (with or without a trailing newline).
+
+#irqbalance
+要让中断的CPU Affinity起作用，irq balance 服务必须被关闭。但这样中断负载平衡就被打断，需要手工指定在规定的若干个CPU核心上负责中断平衡   
+Then make sure that the interrupts are not automatically balanced by the irqbalance daemon. This daemon is started from the irqbalance init script. To disable once do:
+`# /etc/init.d/irqbalance stop`
+To disable after next reboot do:
+`# chkconfig irqbalance off`
+After this you can change the CPU affinity mask of each interrupt by doing:
+`# echo hex_mask > /proc/irq/<irq_number>/smp_affinity`
+
+#ref
+[CPU shielding using /proc and /dev/cpuset](https://rt.wiki.kernel.org/index.php/CPU_shielding_using_/proc_and_/dev/cpuset)
+[Documentation/cpusets.txt](https://lwn.net/Articles/127936/)
