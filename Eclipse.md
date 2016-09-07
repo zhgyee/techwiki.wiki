@@ -5,7 +5,7 @@ Add your content here.
 # android sdk project setup
 ```
 cp development/ide/eclipse/.classpath .
-```
+
 ● Start Eclipse
 ● Create new "Java project"
 ● Project name = your AOSP name
@@ -18,7 +18,7 @@ cp development/ide/eclipse/.classpath .
 ● ... it likely will fail ...
 
 keep out dir in project for R.*
-
+```
 # link with editor #
 * 在outline中设置该项后，在编辑器中定位到哪个函数，就会在outline中显示函数名
 * 在左侧文件浏览里link的话，会跟随打开文件
