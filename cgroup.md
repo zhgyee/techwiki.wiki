@@ -67,3 +67,4 @@ After this you can change the CPU affinity mask of each interrupt by doing:
 #ref
 [CPU shielding using /proc and /dev/cpuset](https://rt.wiki.kernel.org/index.php/CPU_shielding_using_/proc_and_/dev/cpuset)
 [Documentation/cpusets.txt](https://lwn.net/Articles/127936/)
+[linux组调度浅析 cgroupd 多个进程组 多个cgroup](http://m.blog.csdn.net/article/details?id=39078139)
