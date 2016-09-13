@@ -37,3 +37,6 @@ Note: idVendor/idProduct get from lsusb
 `adb shell am broadcast -a com.android.test --es test_string "this is test string" --ei test_int 100 --ez test_boolean true`
 
 说明：test_string为key，"this is test string"is value，分别为String类型，int类型，boolean类型
+
+#am
+`adb shell am start -n com.idsee.ar/.activity.HomeActivity -e "video_path" "/sdcard/Movies/test-360ud.mp4" --ei "video_type" 7`
