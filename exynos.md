@@ -320,3 +320,27 @@ setprop debug.sf.showfps 1
 adb shell setprop persist.sys.logcontrol 1
 adb shell reboot
 ```
+
+#系统带宽消耗
+配置内核
+```
+   Location:                                                                                                                                                                                 
+     -> Device Drivers                                                                                                                                                                         
+    -> Generic Dynamic Voltage and Frequency Scaling (DVFS) support (PM_DEVFREQ [=y])
+
+   -> [ ]   SAMSUNG EXYNOS ppmu debug fs interface enable/disable
+
+```
+查看sys接口
+```
+cat /sys/kernel/debug/exynos7420_bus
+
+total      read+write 38740126 6637683 MBps（这两个值是PPMU计数器的计数值，可以忽略）
+ 17.13% （MIF带宽的使用率）
+total      read+write 38740126 5668081 MBps（这两个值是PPMU计数器的计数值，可以忽略）
+ 14.63% （INT带宽的使用率）
+```
+ 
+该结果是驱动中每隔100ms的统计结果，驱动会不停的统计。
+
+一般情况下MIF带宽的使用率在50%以下是比较安全的，但在实时性要求比较高的系统中不一定。
