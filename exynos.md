@@ -321,7 +321,7 @@ adb shell setprop persist.sys.logcontrol 1
 adb shell reboot
 ```
 
-#系统带宽消耗
+#系统带宽消耗统计
 配置内核
 ```
    Location:                                                                                                                                                                                 
