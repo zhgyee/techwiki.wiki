@@ -64,6 +64,9 @@ To disable after next reboot do:
 After this you can change the CPU affinity mask of each interrupt by doing:
 `# echo hex_mask > /proc/irq/<irq_number>/smp_affinity`
 
+#sched_setscheduler
+
+
 #ref
 [CPU shielding using /proc and /dev/cpuset](https://rt.wiki.kernel.org/index.php/CPU_shielding_using_/proc_and_/dev/cpuset)
 [Documentation/cpusets.txt](https://lwn.net/Articles/127936/)
