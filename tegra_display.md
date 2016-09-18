@@ -1,5 +1,5 @@
 #dc work flow
-## flip page
+##  flip page
 dc/ext/dev.c
 
  - setup flip args from ioctl
@@ -16,7 +16,7 @@ tegra_dc_ext_flip_worker
 	+tegra_dc_update_windows
 	+tegra_dc_sync_windows	
 ```
-## interrupt handle
+##  interrupt handle
 host/nvhost_intr.c
 
  - setup interrupt workqueue

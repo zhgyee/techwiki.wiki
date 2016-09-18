@@ -10,14 +10,14 @@ libncurses5-dev bison flex patch curl cvs texinfo \
 build-essential subversion gawk python-dev gperf
 ```
 
-## Build Crosstool-NG ##
+##  Build Crosstool-NG ## 
 ```
 ./bootstrap
 ./configure --enable-local
 make
 make install
 ```
-## Configure the toolchain to produce ##
+##  Configure the toolchain to produce ## 
 ```
 ct-ng list-samples
 ct-ng arm-unknown-linux-uclibcgnueabi
@@ -35,7 +35,7 @@ For S3c2440 set follows:
 ct-ng build
 ```
 
-## Reference ##
+##  Reference ## 
 
 http://free-electrons.com
 "Embedded Linux Training Lab book"

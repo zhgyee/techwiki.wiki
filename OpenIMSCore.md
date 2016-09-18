@@ -5,7 +5,7 @@ IMS配置
 
 参见 [OpenSourceIMSCore](http://www.openimscore.org/documentation/installation-guide/)
 
-## 服务器端
+##  服务器端
 
 ### 下载
 
@@ -48,13 +48,13 @@ IMS配置
 
 ### 配置
 
-#### 配置domain
+####  配置domain
 通过ifconfig找到本机IP，如：执行ser_ims/cfg/configurator.sh来输入domain和ip，一般为open-ims.test和本机IP(此脚本相当于批处理修改.cfg和.xml)192.168.22.246（一般为先用本地环路127.0.0.1来尝试连接，记得最后改成自己的ip）
 `ser_ims/cfg/configurator.sh open-ims.test 192.168.199.200`
 本机IP：192.168.199.200
 执行ser_ims/cfg/configurator.sh来输入domain和ip，一般为open-ims.test和本机IP(此脚本相当于批处理修改.cfg和.xml)
 
-#### 配置DNS
+####  配置DNS
 * 备份，重要！
 
 > sudo cp /etc/resolv.conf  /etc/resolvBAK.conf
@@ -97,7 +97,7 @@ zone "open-ims.test" {
 
 > ping open-ims.test
 
-#### 导入测试数据库
+####  导入测试数据库
 
 > mysql -u root -p -h localhost < ser_ims/cfg/icscf.sql
 
@@ -107,7 +107,7 @@ zone "open-ims.test" {
 
 (遇到了userdata导入失败，可以使用MySQL workbench来对userdata.sql在第41行，最后增加“,0,0”,因为hss_db里定义的application_server是36个成员，这里只有34个)
 
-#### 配置IMSCore
+####  配置IMSCore
 
 将核心文件拷贝到/opt/OpenIMSCore/目录
 
@@ -156,7 +156,7 @@ zone "open-ims.test" {
 > export CLASSPATH="$CLASSPATH:.:$JAVA_HOME/lib:$JAVA_HOME/jre/lib"
 
 
-## 手机端配置
+##  手机端配置
 
 使用的imsdroid作为client端，参见[imsdroid quick start](https://code.google.com/p/imsdroid/wiki/Quick_Start)
 

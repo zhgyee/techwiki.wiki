@@ -13,7 +13,7 @@ https://github.com/pristineio/webrtc-build-scripts
 可以通过代码，看出skyway与Android Framework的调用关系。
 #webrtc动态库生成
 参考[gyp](gyp.md)
-## 环境安装
+##  环境安装
 ### 下载工具Depot Tools
 http://dev.chromium.org/developers/how-tos/install-depot-tools
 > git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git ~/bin/
@@ -52,7 +52,7 @@ export GYP_DEFINES="OS=android"
 另外,建议网络允许情况下首先执行
 > gclient sync
 *此条命令会同步最新代码,并且同时会hooks,耗时较长*
-## 测试模块
+##  测试模块
 ### WebRTC Engine Demo
 位置:src/webrtc/examples/android/media_demo
 模块:org.webrtc.webrtcdemo
@@ -62,7 +62,7 @@ export GYP_DEFINES="OS=android"
 模块:org.appspot.apprtc
 此app可以通过默认的room server:[apprtc]( https://apprtc.appspot.com )来创建room,手机端可以输入房间号,与浏览器进行音视频交
 互。
-#### 操作步骤
+####  操作步骤
 1. 浏览器打开[apprtc]( https://apprtc.appspot.com ),输入一个房间号,也可以随机生成;
 2. 手机端打开AppRTC,在room name处输入刚才的房间号;
 3. 点击OK,在Room names列表中,点击需要连接的房间号,然后点击拨号图标;

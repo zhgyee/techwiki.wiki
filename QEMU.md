@@ -22,31 +22,31 @@ $ make install
 ```
 
 # Run #
-## 直接运行程序 ##
+##  直接运行程序 ## 
 ```
 arm-linux-gcc test_qemu.c --static -o test_qemu
 qemu-arm ./test_qemu
 ```
-## 运行内核 ##
+##  运行内核 ## 
 ```
 qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/uImage
 ```
 如何看到内核输出：
   * 按ctrl+alt+3才能看到内核输出，ctrl+alt+2是qemu控制终端， ctrl+alt+1是图形终端
   * -nographic      disable graphical output and redirect serial I/Os to console. When using -nographic, press 'ctrl-a h' to get some help. ctral-a x 退出，类似于minicom
-## 带文件系统 ##
+##  带文件系统 ## 
   * 首先建立最小文件系统[rootfs](rootfs.md)
   * 带文件系统运行
 ```
 qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/uImage -initrd rootfs -append "root=/dev/ram rdinit=/hello"
 ```
-## 带boot运行 ##
+##  带boot运行 ## 
   * 建立最小[Boot](Boot.md)
   * 在qemu中运行
 ```
 $ qemu-system-arm -M versatilepb -nographic -kernel output.bin
 ```
-## 运行uboot ##
+##  运行uboot ## 
   * 编译[uboot](uboot.md)
   * 将uboot和app制作成镜像，并运行
 ```

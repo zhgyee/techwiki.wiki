@@ -31,7 +31,7 @@ The OpenGL rendering pipeline works in the following order:
  * Logical Operation
  * Write Mask
 
-##vertex processing
+## vertex processing
 ![Coordinates Transformation](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_CoordTransform.png)
 
 * Model Transform (or Local Transform, or World Transform)
@@ -39,7 +39,7 @@ The OpenGL rendering pipeline works in the following order:
 * Projection Transform - Perspective Projection
 * Projection Transform - Orthographic Projection
 
-##Rasterization
+## Rasterization
 ![Rasterization](http://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Rasterization.png)
 In this rasterization stage, each primitive (such as triangle, quad, point and line), which is defined by one or more vertices, are raster-scan to obtain a set of fragments enclosed within the primitive. Fragments can be treated as 3D pixels, which are aligned with the pixel-grid. The 2D pixels have a position and a RGB color value. The 3D fragments, which are interpolated from the vertices, have the same set of attributes as the vertices, such as position, color, normal, texture.
 The substages of rasterization include:
@@ -52,7 +52,7 @@ The substages of rasterization include:
 
 The rasterizer is not programmable, but configurable via the directives.
 
-##Fragment Processing
+## Fragment Processing
 After rasterization, we have a set of fragments for each primitive. A fragment has a position, which is aligned to the pixel-grid. It has a depth, color, normal and texture coordinates, which are interpolated from the vertices.
 The fragment processing focuses on the __texture and lighting__ , which has the greatest impact on the quality of the final image. 
 The operations involved in the fragment processor are:
@@ -82,7 +82,7 @@ GLUtils::dumpGLErrors();
 * offscreen rendering
 
 There are two types of framebuffer-attachable images; texture images and renderbuffer images. If an image of a texture object is attached to a framebuffer, OpenGL performs "render to texture". And if an image of a renderbuffer object is attached to a framebuffer, then OpenGL performs "offscreen rendering".
-## Read texture data with FBO ##
+##  Read texture data with FBO ## 
 ```
 GLuint fbo;
 glGenFramebuffers(1, &fbo);

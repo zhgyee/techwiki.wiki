@@ -10,11 +10,11 @@ sudo apt-get install libsdl2-dev
 ```
 
 #live streaming using ffmpeg
-##run ffserver
+## run ffserver
 `./ffserver -f tests/ffserver.conf &`
-##using ffmpeg feed the server
+## using ffmpeg feed the server
 `./ffmpeg -i ~/Videos/SEX-360.mp4 http://localhost:9999/feed1.ffm`
-##using ffplay to veriry the server
+## using ffplay to veriry the server
 `./ffplay http://localhost:9999/test -loglevel debug`
 
 # Arch byte ops#
@@ -32,13 +32,13 @@ sudo apt-get install libsdl2-dev
  The unaligned variants are AV_[RW][BLN][8-64] and AV_COPY*U.
  
 # FFMPEG usefull command-line
-##play rtsp
+## play rtsp
 `/ffplay rtsp://192.168.249.14:8554/girl-360.264 -rtsp_transport tcp -loglevel debug`
-##yuv format convert
+## yuv format convert
 `ffmpeg.exe -s 720x480 -i input.yuv -pix_fmt nv12 output.yuv`
-##es to mp4
+## es to mp4
 `ffmpeg -i video_es.h264 -vcodec copy video_es.mp4`
-##scale video
+## scale video
 `ffmpeg -i a.mov -vf scale=853:480 -acodec aac -vcodec h264 out.mp4`
 
 # Android build #

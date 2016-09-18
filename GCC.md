@@ -20,3 +20,20 @@ linux下默认是不会强制检查未定义的符号的，而转移到了LD的�
 ```
 -Werror=unused-but-set-variable
 ```
+
+#build .a .so
+```
+all: static_lib liba libb test
+static_lib:
+        gcc -c -fPIC static_lib.c -o static_lib.o
+        ar rcs libstatic.a static_lib.o 
+liba:
+        gcc -c -fPIC share_liba.c -o share_liba.o
+        gcc -shared -o liba.so share_liba.o libstatic.a 
+libb:
+        gcc -c -fPIC share_libb.c -o share_libb.o
+        gcc -shared -o libb.so share_libb.o libstatic.a
+test:
+        gcc test.c -la -lb -L. -o test
+
+```

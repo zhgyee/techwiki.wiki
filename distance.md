@@ -4,8 +4,8 @@ Add your content here.
 
 
 
-## Levenshtein distance ##
-### reference ###
+##  Levenshtein distance ## 
+## # reference ## #
 http://blog.csdn.net/fover717/article/details/8142616
 > Levenshtein distance最先是由俄国科学家Vladimir Levenshtein在1965年发明，用他的名字命名。不会拼读，可以叫它edit distance（编辑距离）。
 > Levenshtein distance可以用来：

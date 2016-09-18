@@ -1,8 +1,8 @@
 #setup ndk in eclipse
-##ndk path setting
+## ndk path setting
 Preference->Android->ndk->ndk location
 
-##set ndk platform etc.
+## set ndk platform etc.
 application.mk
 ```
 APP_PLATFORM := android-19
@@ -20,5 +20,5 @@ APP_OPTIM := release
 
 APP_OPTIM := release
 ```
-##eclipse index setting
+## eclipse index setting
 set ndk include dir into eclipse preprocess path

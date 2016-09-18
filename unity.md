@@ -20,7 +20,7 @@ Command buffers hold list of rendering commands ("set render target, draw mesh, 
 ![](https://docs.unity3d.com/uploads/SL/CameraRenderFlowCmdBuffers.svg)
 
 #osvr render plugin
-##script api
+## script api
 ```
 //*This class is responsible for creating stereo rendering in a scene, and updating viewing parameters
 // throughout a scene's lifecycle. 
@@ -51,7 +51,7 @@ public class DisplayController : MonoBehaviour {
 
 }
 ```
-##update render info
+## update render info
 ```
 // Culling determines which objects are visible to the camera. OnPreCull is called just before this process.
 // This gets called because we have a camera component, but we disable the camera here so it doesn't render.
@@ -69,7 +69,7 @@ GL.IssuePluginEvent(DisplayController.RenderManager.GetRenderEventFunction(), Os
 
 
 ```
-##rendering
+## rendering
 ```
 // This couroutine is called every frame.
 IEnumerator EndOfFrame()
@@ -84,7 +84,7 @@ if(DisplayController.showDirectModePreview)
 }
 
 ```
-##render plugin event
+## render plugin event
 ```
 // UnityRenderEvent
 // This will be called for GL.IssuePluginEvent script calls; eventID will
@@ -132,7 +132,7 @@ inline void DoRender() {
 inline void RenderViewOpenGL()
 
 ```
-##render buffer
+## render buffer
 ```
 void DisplayController::Update()
 {

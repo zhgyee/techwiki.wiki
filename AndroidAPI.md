@@ -1,5 +1,5 @@
 #wakelock
-##wakelock used in chromium
+## wakelock used in chromium
 ```
 @CalledByNative
 private void applyBlock(ContentViewCore contentViewCore) {

@@ -1,4 +1,4 @@
-## Kernel configuration
+##  Kernel configuration
 ```
   │ CONFIG_GATOR:                                                                                                                                                                    
   │ Gator module for ARM's Streamline Performance Analyzer  
@@ -36,7 +36,7 @@ menuconfig options (depending on the kernel version, the location of these confi
   - [*] Tracers
     - [*] Trace process context switches and events (#)
 ```
-## Building the gator module
+##  Building the gator module
 
 To create the gator.ko module,
 ```
@@ -77,17 +77,17 @@ index 101d0a8..a003ebd 100644
  DDK_DIR ?= .
 
 ```
-## Building the gator daemon
+##  Building the gator daemon
 ```
 mv daemon jni
 ndk-build
 ```
 
-##adb setup
+## adb setup
 ```
 adb forward tcp:8080 tcp:8080
 ```
-## Running gator
+##  Running gator
 
 - Load the kernel onto the target and copy gatord and gator.ko into the target's filesystem.
 - Ensure gatord has execute permissions `chmod +x gatord`

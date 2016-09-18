@@ -7,23 +7,23 @@ http://www.freesoftwaremagazine.com/books/autotools_a_guide_to_autoconf_automake
 
 专业教程，非常详细的介绍http://www.lrde.epita.fr/~adl/autotools.html
 # Details #
-## 整体流程 ##
+##  整体流程 ## 
 ```
 autoreconf -i
 ./configure --host=arm-hisiv200-linux -prefix=`pwd`/build
 make && make install 
 ```
-## 交叉编译 ##
+##  交叉编译 ## 
 ```
 ./configure --host=arm-hisiv200-linux
 ```
-## 辅助文件如何发布 ##
+##  辅助文件如何发布 ## 
 [EXTRA\_DIST](EXTRA_DIST.md)
 ```
 EXTRA_DIST = libflaim.changes libxflaim.changes Android.mk
 ```
 used the EXTRA\_DIST variable here to ensure that additional top-level files get distributed.
-## 静态库文件(xx.a)链接问题 ##
+##  静态库文件(xx.a)链接问题 ## 
 [LDADD](LDADD.md)
 
 如果在ldflag中指定gtest.a则在ld的时候提示找不到符号，看原因是将gtest.a放在-o之前了，解决方法如下：
@@ -38,7 +38,7 @@ If you had other non-libtool libraries, you would also add these with -L and -l 
 
 libfoo_la_LIBADD = libbar.la -L/opt/local/lib -lpng
 
-## commands ##
+##  commands ## 
 reconfig整个工程
 ```
 autoreconf -i
@@ -47,11 +47,11 @@ make distclean
 aclocal
 autoconf
 ./configure
-## dist ##
+##  dist ## 
 ```
 make dist
 ```
-## configure.ac ##
+##  configure.ac ## 
 ```
 AC_CONFIG_FILES(Makefile
                 libHidrm/Makefile
@@ -61,12 +61,12 @@ AC_CONFIG_FILES(Makefile
                 plugins/playready/Makefile
                 TestProgram/Makefile)
 ```
-## makefile.am ##
+##  makefile.am ## 
 dynamic lib format:
 ```
 lib_LTLIBRARIES = libhipdy.la
 
-#######################################
+## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## #
 # Build information for each library
 
 # Sources for libHidrm

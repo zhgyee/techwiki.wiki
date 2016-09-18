@@ -31,10 +31,10 @@ typedef struct ACTIVE_EVENT_STRUCT {
 ```
 # Methods #
 
-> ## idle\_event\_init ##
+> ##  idle\_event\_init ## 
   * idle\_ready\_flag = 0
 > > idle\_ready\_flag是一个bitset，查找第一个bit 1就可以找出ready queue
   * 初始化ACTIVE\_EVENT\_STRUCT的内部队列。
 
-> ## idle\_event\_post ##
-> ## idle\_run ##
+> ##  idle\_event\_post ## 
+> ##  idle\_run ## 

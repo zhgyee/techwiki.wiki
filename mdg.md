@@ -1,7 +1,7 @@
 #Mali Graphics Debugger
 
-##Android installation
-###32bit
+## Android installation
+### 32bit
 ```
 cd /home/zhgyee/tools/Mali_Graphics_Debugger_v3.5.0.d6a756e1_Linux_x64/target/android/arm
 adb push armeabi-v7a/libGLES_mgd.so /system/lib/egl/libGLES_mgd.so
@@ -18,7 +18,7 @@ ln -s /system/lib/egl/libGLES_mgd.so /system/lib/egl/libEGL_mgd.so
 ln -s /system/lib/egl/libGLES_mgd.so /system/lib/egl/libGLESv1_CM_mgd.so
 ln -s /system/lib/egl/libGLES_mgd.so /system/lib/egl/libGLESv2_mgd.so
 ```
-###64bits
+### 64bits
 ```
 adb push arm64-v8a/libGLES_mgd.so /system/lib64/egl/libGLES_mgd.so
 adb shell
@@ -36,7 +36,7 @@ chmod 777 /system/bin/mgddaemon
 chmod 777 /system/lib/egl/*
 ```
 
-##debug step
+## debug step
 ```
 adb forward tcp:5002 tcp:5002
 adb shell
@@ -44,7 +44,7 @@ su
 mgddaemon
 ```
 
-##uninstall
+## uninstall
 ```
 rm /system/bin/mgddaemon
 rm /system/lib/egl/libGLES_mgd.so

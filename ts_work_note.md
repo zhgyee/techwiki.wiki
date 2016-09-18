@@ -29,7 +29,7 @@ adb shell rm -rf /system/app/webview /system/app/WebViewGoogle
 adb shell start
 adb install -r -d out/Release/apks/SystemWebView.apk
 ```
-##webkit server
+## webkit server
 bluepine@10.101.16.102
 81215225
 source/spreadtrum_chromium
@@ -40,21 +40,21 @@ scp bluepine@10.101.16.102:/home/bluepine/source/spreadtrum_chromium/src/out/Rel
 logcat -c & ./video_engine --input_file netdata.pcap --ssrc 1804781290 -payload_type 100
 logcat -c & ./video_engine --input_file /sdcard/capture.pcap --ssrc 3043922700 -payload_type 100
 # account info & useful links
-## qcom
+##  qcom
  http://192.168.8.24:8080/share/page/site/Qualcomm/documentlibrary#filter=path%7C%2FLibrary%2F8909-8208%2FSW%7C&page=1 
  baixy/baixy
-##compile server
+## compile server
 scp bluepine@10.101.16.102:/home/bluepine/source/ts_aosp/
 81215225
 scp bluepine@10.101.16.102:/home/bluepine/source/ts_aosp/out/target/product/generic/system/app/webview/webview.apk .
 scp bluepine@10.101.16.102:/home/bluepine/source/ts_aosp/out/target/product/generic/system/lib/libwebviewchromium.so .
-##imsserver虚拟机
+## imsserver虚拟机
 帐号：imsserver
 密码：imsserver
 虚拟机mysql
 帐号：root
 密码：imsserver
-##翻墙路由器：
+## 翻墙路由器：
 目前IT新建立了一个可以直接翻墙的SSID：Testing-vpn
 有需要直接翻墙测试的项目，请在svn上更新http://192.168.7.3/svn/cdsvn/成都设备/Testing网络接入
 
@@ -73,46 +73,46 @@ vpn:pptp 174.139.85.235 usename:bluepine passwd:BBth2nd6rs0ft
 10  98.126.191.69 美国  100M宽带,可视频,禁下载  PPTP / L2TP 正常
 11  67.198.140.202  美国  100M宽带,可视频,禁下载  PPTP / L2TP 正常
 12  192.173.153.46  美国  100M宽带,可视频,禁下载  PPTP / L2TP 正常
-##翻墙wifi
+## 翻墙wifi
 SPRD_AOB_WIFI/SPRD_AOBABC
-##enginering mode
+## enginering mode
 *#*#83781#*#*
-##jekins/converity/hudson等展讯服务器的账号
+## jekins/converity/hudson等展讯服务器的账号
 Spreadst
 Pa55wd@123
-## jenkins server
+##  jenkins server
 http://10.0.1.163:8080/jenkins/  
 
-## Opengrok
+##  Opengrok
 http://10.101.16.200:8088/source/
 
-## DAPS wiki
+##  DAPS wiki
 http://10.101.16.200/mediawiki/index.php?title=%E9%A6%96%E9%A1%B5
 
-## DAPS svn server
+##  DAPS svn server
 http://10.101.16.200/svn/DAPS
 
-## thundersoft svn
+##  thundersoft svn
 http://192.168.7.3/svn/cdsvn
 
-## remindme
+##  remindme
 http://c.thundersoft.com/tsefforts/timelog
 
-## tonghu
-### gerrit code review
+##  tonghu
+## # gerrit code review
 http://review.source.spreadtrum.com/gerrit/#/
 tonghu_aob
 tonghu
-###spread mail
+## #spread mail
  tonghu@spreadaob.com，TSspreadaob0505   http://106.2.179.11/extmail/cgi/index.cgi
  http://mail.spreadaob.com/extmail/cgi/index.cgi
-### spread bugzilla
+## # spread bugzilla
 tonghu@spreadaob.com
 pwd：tonghu123
-## bugzilla
+##  bugzilla
  http://bugzilla.spreadtrum.com/bugzilla
-##lisl
-###Bugzilla信息：
+## lisl
+## #Bugzilla信息：
 user:lisl@spreadaob.com
 pwd:lislaob
 
@@ -121,28 +121,28 @@ pwd:spread123
 
 user:zhangyi@spreadaob.com
 pwd:spread123
-### gerrit信息：
+## # gerrit信息：
 lisl_aob/lisl
 chenyc_aob/chenyc
 zhangyi_aob/zhangyi
 
 
-## 邮箱：
+##  邮箱：
 lisl@spreadaob.com/Spreadaob1127
 chenyc@spreadaob.com/TSspreadaob0505
 
-## cts-wifi account info
+##  cts-wifi account info
 TS-tset
 spreadaob123
 
 # android env setup
 
-## OpenJDK-7安装步骤：
+##  OpenJDK-7安装步骤：
 ```
 sudo apt-get install openjdk-7-jre-lib
 sudo apt-get install openjdk-7-jdk
 ```
-## 配置jdk：
+##  配置jdk：
 修改跟目录下.bashrc文件
 gedit .bashrc
 修改JAVA_HOME指向
@@ -150,7 +150,7 @@ gedit .bashrc
 export JAVA_HOME=/home/xiazg0712/jdk1.6.0_24
 export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
 ```
-## adb connect
+##  adb connect
 
 adb shell提示“error: insufficient permissions for device”解决办法：
 1. 在.android/adb_usb.ini文件中加上0x1782
@@ -244,7 +244,7 @@ media/libmediaplayerservice/nuplayer/NuPlayerRenderer.h
 2.关闭重复播放，播放音乐完毕后，自测试音乐不会重头播放2-3S然后停止
 
 git push ssh://zhangyi_aob@10.0.0.160:29418/platform/frameworks/av HEAD:refs/for/sprdroid6.0_trunk
-## sprd trunck branch
+##  sprd trunck branch
 
 ```
 repo init -u gitaob@10.101.16.200:android/platform/manifest -b sprdroid5.1_trunk
@@ -259,7 +259,7 @@ repo sync -c --no-tags
 chromium
 git clone gitaob@10.101.16.200:android/chromium.git
 ```
-## Jiao图项目新分支已拉，具体信息更新到图表中。
+##  Jiao图项目新分支已拉，具体信息更新到图表中。
 
 AP 量产分支          11/24 基于W47.5 拉出MP分支：sprdroid5.1_jiaotu_15e
 
@@ -267,19 +267,19 @@ AP 量产分支Daily Build(单安卓)        http://10.0.1.167:8080/jenkins/job/
 
 AP 量产分支Daily Build(单安卓)verify      sprdroid5.1_jiaotu_15e:jiaotu_tc_global-userdebug-native
 
-## 切换到需要提交的分支
+##  切换到需要提交的分支
 ```
 git checkout -b 15a_phase2 --track korg/sprdroid5.1_tshark_15a_phase2 
 git pull
 ```
 
-## 代码提交
+##  代码提交
 '''
 git push ssh://zhangyi_aob@review.source.spreadtrum.com:29418/platform/frameworks/webview HEAD:refs/for/sprdroid5.1_trunk_pike_full
 '''
-## mount smb server
+##  mount smb server
 `sudo mount -o domain=spreadtrum,username=Spreadst,password=Pa55wd@123  //10.0.1.110/Hudson/ShareData/CSDataRelease ~/spreadtrum/hudson`
-## android m source code
+##  android m source code
 在自己的主目录（HOME目录）下的.gitconfig文件中（如果没有就建一个）加入下面两行：
 ```
 [url "git://192.168.9.83/android.googlesource.com/"]
@@ -336,7 +336,7 @@ TJ:022-84841399
 * sprdroid5.1_tshark_15a  jerry gu
 * 
 #展讯芯片相关
-##omx实现
+## omx实现
 avcdec中，onQueueFilled是主要的解码线程，从dec_in中取es数据，送解码器解码后，在dec_out中输出信息
 ALOGV("%s, %d, dec_in.dataLen: %d, mPicId: %d", __FUNCTION__, __LINE__, dec_in.dataLen, mPicId);//输入
 ALOGI("%s, %d, dec_out.pBufferHeader: %p, dec_out.mPicId: %d, dec_out.pts: %lld", __FUNCTION__, __LINE__, dec_out.pBufferHeader, dec_out.mPicId, dec_out.pts);
@@ -351,10 +351,10 @@ kWhatFillThisBuffer:-->
     drainOneOutputBuffer
         notifyFillBufferDone(outHeader);
 ```
-##解码花屏
+## 解码花屏
 img_ptr->frame_num != img_ptr->pre_frame_num，确实有丢帧存在，所以出现了解码花屏，目前测试还没有复现，没有dump码流，从log中也未看出NuPlayer出现异常，
 麻烦网络同事再确认一下是否存在丢帧问题，tcp传输是否异常，谢谢。
-##T8改单核的方法
+## T8改单核的方法
 ```
 adb shell
 echo 0 > /sys/devices/system/cpu/cpu1/online
@@ -366,11 +366,11 @@ echo 0 > /sys/devices/system/cpu/cpu6/online
 echo 0 > /sys/devices/system/cpu/cpu7/online
 ```
 改完后用cat /proc/cpuinfo或cat /proc/interrupts确认下，只有cpu0
-##GPU
+## GPU
 MTK和我们一样，针对车子的光照效果做了特殊处理
 根据从MTK手机导出的shader，做类似处理
 根本原因是Mali400硬件限制，支持不了超过一定个数的寄存器操作的shader
-##GL error leak issue
+## GL error leak issue
 // glFinish() need dequeue buffer, and it is not 100% success   373
 // It generates gl error sometimes, this error will be there374
 // until glGetError called. Call GLUtils::dumpGLErrors to clean 375
@@ -378,14 +378,14 @@ MTK和我们一样，针对车子的光照效果做了特殊处理
 GLUtils::dumpGLErrors();
 #工程模式
 *#*#83781#*#*
-##GDB调试chromium webview
+## GDB调试chromium webview
 1  重新编译debug版本：ninja -C out/Debug system_webview_apk
 2  安装该版本，打开浏览器。
 3  src目录下运行命令: build/android/adb_gdb --package-name=com.android.browser --debug 
-## gpu memory
+##  gpu memory
 通过对比UCWEB浏览器，使用adb shell cat d/mali0/gpu_memory来对比百度图片的现象，webkit中mali内存会不断的增长，达到300多M，而UCWEB在mali内存达到200M左右后，会降低到30多M再增加
 所以UCWEB应该有不断的申请释放cache的情况，而webkit可能cache了过多的memory，导致mali分不到内存
-## audio device dump
+##  audio device dump
 please use the latest version binary : 
 1. adb shell
 2. su

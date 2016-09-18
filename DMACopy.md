@@ -4,7 +4,7 @@ Add your content here.
 
 
 # Details #
-## 映射内存 ##
+##  映射内存 ## 
 ```
     dma_lli_phy     DMA链表存放物理位置,可以通过mmz分配或直接从/dev/mem中分配
     dma_reg_phy 0x60030000    DMA寄存器物理地址
@@ -14,7 +14,7 @@ Add your content here.
 		映射dma时钟,参数为
     PROT_READ|PROT_WRITE, MAP_SHARED
 ```
-## 初始化DMA链表 ##
+##  初始化DMA链表 ## 
 ```
 如果要拷贝384块内存,则每一块都要建立链表,链表entry配置如下:
 Byte 0:源块物理地址

@@ -25,7 +25,7 @@ The input to gyp are *.gyp files which are JSON. (Actually a python dialect, tha
   ]
 }
 ```
-##编译webrtc动态链接库
+## 编译webrtc动态链接库
 * webrtc gyp文件，libwebrtc.gyp
 ```
 {

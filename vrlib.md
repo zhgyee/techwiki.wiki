@@ -39,7 +39,7 @@ VrActivity
 		hmdInfo.eyeTextureFov[0] = 92.0f;
 		hmdInfo.eyeTextureFov[1] = 92.0f;
 ```
-##distortion parameters
+## distortion parameters
 ```
 hmdInfo.lens.K[0]                          = 1.0f;
 hmdInfo.lens.K[1]                          = 1.0128;//1.029f;
@@ -54,7 +54,7 @@ hmdInfo.lens.K[9]                          = 1.2515;//1.464f;
 hmdInfo.lens.K[10]                         = 1.3107;//1.570f;
 ```
 #warp shader
-##vert shader
+## vert shader
 ```
 uniform mediump mat4 Mvpm;
 uniform mediump mat4 Texm;
@@ -74,7 +74,7 @@ void main()
 	oTexCoord = vec2( proj.x * projIZ, proj.y * projIZ );
 }
 ```
-##fragment shader
+## fragment shader
 ```
 uniform sampler2D Texture0;
 varying highp vec2 oTexCoord;

@@ -32,7 +32,7 @@ ExynosOverlayDisplay::configureHandle(){
 ```
 
 #display s3cfb
-##init & probe
+## init & probe
 ```
 int create_decon_display_controller(struct platform_device *pdev) {
     init_kthread_work(&sfb->update_regs_work, s3c_fb_update_regs_handler);
@@ -46,7 +46,7 @@ int create_decon_display_controller(struct platform_device *pdev) {
 }
 ```
 drivers/video/exynos/decon_display/decon_fb.c
-##refresh window
+## refresh window
 - setup fb info & reg info
 - queue work to update regs
 ```
@@ -140,7 +140,7 @@ static int decon_probe(struct platform_device *pdev)
     snprintf(device_name, MAX_NAME_SIZE, "decon%d-wb", decon->id);
     decon->wb_timeline = sw_sync_timeline_create(device_name);                    
 ```
-## decon win config
+##  decon win config
 S3CFB_WIN_CONFIG
 ```
 static int decon_set_win_config(struct decon_device *decon,
@@ -160,7 +160,7 @@ static int decon_set_win_config(struct decon_device *decon,
 }
 
 ```
-##decon thread
+## decon thread
 ```
 static void decon_update_regs_handler(struct kthread_work *work)
 {
@@ -183,7 +183,7 @@ static void decon_update_regs(struct decon_device *decon, struct decon_reg_data 
 ```
 
 #build
-##Compile methods:
+## Compile methods:
 
    1) uboot
 
@@ -213,7 +213,7 @@ static void decon_update_regs(struct decon_device *decon, struct decon_reg_data 
 -Document:
 
   ./docs/bsp
-##kernel build
+## kernel build
 ```
 ROOT_DIR=~/workspace/exynos/7420/
 OUT_DIR="$ROOT_DIR/out/target/product/$PRODUCT_BOARD"
@@ -227,7 +227,7 @@ cp .config arch/arm64/configs/avl7420_truly_dualdisp_defconfig
 make -C $ROOT_DIR/kernel M=`pwd` ARCH=arm64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_PATH modules
 
 ```
-##image burning
+## image burning
 ```
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash partition_table out/target/product/avl7420/partition
 sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot flash bootloader ./bootable/uboot/sd_fuse/isee_image_signed/signed_bootloader

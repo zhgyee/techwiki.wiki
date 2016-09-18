@@ -5,7 +5,7 @@ Add your content here.
 
 # Details #
 
-## 同步事件 ##
+##  同步事件 ## 
 通过调用者查询来获得事件，如libbluray和SDL的事件机制：
 ```
 blurayHandleEvents(p_demux);
@@ -23,7 +23,7 @@ static void blurayHandleEvents( demux_t *p_demux )
     }
 }
 ```
-## 异步事件 ##
+##  异步事件 ## 
 当消息源产生消息时，消息源主动通知接收者，一般消息源和接收者在不同的线程中
 
 

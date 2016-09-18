@@ -1,9 +1,9 @@
 #chromium debug
-##enable log
+## enable log
 ```
 adb shell setprop persist.sys.br.log true
 ```
-##command line arg
+## command line arg
 ```
 build/android/adb_android_webview_command_line
 build/android/adb_chrome_public_command_line
@@ -50,9 +50,9 @@ GN编译优势是不需要设置GYPENV,而是根据不同的GN设置创建不同
 不知是否为别名还是就是不提供
 
 #chromium source
-##top-level code
+## top-level code
 https://www.chromium.org/developers/how-tos/getting-around-the-chrome-source-code
-##android webview source tree
+## android webview source tree
 ### CHROMIUM TREE 
  `external/chromium_org`
 ### android tree 
@@ -74,7 +74,7 @@ https://www.chromium.org/developers/design-documents/multi-process-architecture
  * webkit
 
 # life of message 
-## renderer->browser(set cursor)
+##  renderer->browser(set cursor)
 ```
 ----RenderProcess-----
 RenderWidget::SetCursor

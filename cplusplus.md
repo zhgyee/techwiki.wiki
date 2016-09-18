@@ -5,13 +5,13 @@ using namespace std;
 using std::x
 ```
 #constructor
-##Default constructors
+## Default constructors
 ```
 ClassName() = delete ;  (3) (since C++11)
 ClassName() = default ; (4) (since C++11)
 ```
 [ref](https://msdn.microsoft.com/en-us/library/dn457344.aspx)
-##explicit constructors
+## explicit constructors
 ```
 struct Foo {
     int mem;
@@ -24,13 +24,13 @@ Foo f(2); // f is direct-initialized:
 ```
 
 #destructor
-##private&protected destructor
+## private&protected destructor
 If the base class destructor is private or protected then you cannot call delete through the base-class pointer.
 But a protected, non-virtual destructor seems to be a bug waiting to happen. Assuming you do not provide a destroy() function, you have to eventually make the dtor public.
 destructor声明为private/protected，阻止使用者从基类指针去析构，这样将对象的创建和使用分开，设计上比较合理。
 
 #rtti
-##undefined reference to 'typeinfo for android::MediaSource'
+## undefined reference to 'typeinfo for android::MediaSource'
 This can also happen when you mix -fno-rtti and -frtti code. Then you need to ensure that any class, which type_info is accessed in the -frtti code, have their key method compiled with -frtti. Such access can happen when you create an object of the class, use dynamic_cast etc.
 Possible solutions for code that deal with RTTI and non-RTTI libraries:
 

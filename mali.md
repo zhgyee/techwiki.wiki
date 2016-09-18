@@ -13,9 +13,9 @@ cmarp_event_handler: WORK_COMPLETED<---------------
 
 ```
 # mali render thread
-## flush
+##  flush
 
-## work completed
+##  work completed
 
 # mali command queue
 ```

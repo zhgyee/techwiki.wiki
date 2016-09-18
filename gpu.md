@@ -8,7 +8,7 @@ A CP keeps track of states within the GPU, updates host mapped registers and sig
 In fact, CPs are (afaik) a micro-processors embedded into the GPU capable of doing most of the tasks traditionally handled by software at the driver. Contains an internal memory, can do complex logic, arithmetic operations and so on. Its capable of managing multiple command buffers, keep track of what is sent down into the GPU or update fences once the command stream has reached them.
 
 #GPU Render model
-##The CPU-GPU rendering pipeline
+## The CPU-GPU rendering pipeline
 
 * glDraw function — commonly called a draw call 
 * eglSwapBuffers -— to trigger the actual drawing operation
@@ -25,7 +25,7 @@ Pipeline Throttling
 * This same scheme also limits the pipeline buffering if the graphics stack is running faster than the display refresh rate; 
 
 [The Mali GPU: An Abstract Machine, Part 1 - Frame Pipelining](https://community.arm.com/groups/arm-mali-graphics/blog/2014/02/03/the-mali-gpu-an-abstract-machine-part-1)
-##Tile-based rendering
+## Tile-based rendering
 ```
     foreach( tile )  
          foreach( primitive in tile )  
@@ -36,20 +36,20 @@ Pipeline Throttling
     
 ![](https://community.arm.com/servlet/JiveServlet/downloadImage/38-1250-2447/blogentry-107443-038928000+1345199199_thumb.png)
 
-##Shader core architecture
-###The Tripipe
+## Shader core architecture
+### The Tripipe
 * arithmetic operations
 * memory load/store and varying access
 * texture access
 
 There is one load/store and one texture pipe per shader core, but the number of arithmetic pipelines can vary depending on which GPU you are using; most silicon shipping today will have two arithmetic pipelines, but GPU variants with up to four pipelines are also available.
 
-###Arithmetic Pipeline
-###Texture Pipeline
-###Load/Store Pipeline
+### Arithmetic Pipeline
+### Texture Pipeline
+### Load/Store Pipeline
 
 #GPU metrics
-##Pixel Rate
+## Pixel Rate
 Pixel rate is the maximum amount of pixels the GPU could possibly write to the local memory in one second, measured in millions of pixels per second. The actual pixel output rate also depends on quite a few other factors, most notably the memory bandwidth - the lower the memory bandwidth is, the lower the ability to get to the maximum fill rate.
 
 The is calculated by multiplying the number of ROPs (Raster Operations Pipelines - aka Render Output Units) by the the core clock speed.
@@ -58,7 +58,7 @@ Render Output Units : The pixel pipelines take pixel and texel information and p
 
 Importance : **Higher the pixel rate, higher is the screen resolution of the GPU**.
 
-##Texel Rate
+## Texel Rate
 A texture element is the fundamental unit of texture space (a tile of 3D object surface).
 
 Texel rate is the maximum number of texture map elements (texels) that can be processed per second. It is measured in millions of texels in one second
@@ -72,13 +72,13 @@ Importance : **Higher the texel rate, faster the game renders displays demanding
 * A pixel is the fundamental unit of screen space.
 * A texel, or texture element (also texture pixel) is the fundamental unit of texture space.
 
-##GFLOPS
+## GFLOPS
 
 Floating point operations per second (FLOPS) are increasingly becoming a critical parameter for mobile GPUs when it comes to graphics and compute performance. The FLOPS metric indicates the number crunching ability of a graphics processor and can be compared to the million instructions per second (MIPS) that a CPU can deliver.
 
 FLOPS determine ALU shader complexity level and usually impact several elements related to rendering a scene: the complexity of animation and lighting, the complexity of pixel shading, image quality and user experience.
 
-##Triangles Per Second
+## Triangles Per Second
 三角形输出率：单位是兆/秒，三角形输出率越高，输出率越大，在大型3D应用中越流畅。
 三角形输出率主要负责描绘图形，也就是建立图形的模形；像素填充率主要负责把绘出的图形填充颜色。
 三角形生成率在目前的安卓应用中并不重要，我们目前还没有看到哪个游戏或UI的帧率被限制在三角形生成率，即使是在275MHZ 30M tri/s的参考平台。尤其在分辨率不断提高，从WVGA到QHD到720P、1080P已成为主流，主要需要的是像素处理能力的提高，而非三角形(顶点)处理的能力，因为行动游戏设计的趋势是用每个像素点上的效果(用SHADER来做)来产生场景的”复杂度”，过多的三角形，带寛的需求在行动平台上目前是无法满足的。
@@ -87,7 +87,7 @@ Todays graphics APIs don't really care how many triangles you use(triangle data 
  
 a modern GPU can handle several billion triangles per second in theory. in practice a few hundred million per second shouldn't be a problem in the normal case.
 
-##draw call
+## draw call
 桌面渲染程序中一帧超过1000个draw就会让单个CPU核运行非常吃力。这种情况在移动平台会更加常见，因为移动CPU的性能比桌面CPU更差，因此现在的移动游戏中通常一个场景也就两三百个draw call
 
 Draw calls aren't necessarily expensive. In older versions of Direct3D, many calls required a context switch, which was expensive, but this isn't true in newer versions.
@@ -100,7 +100,7 @@ There are some real costs with making draw calls, it requires setting up a bunch
 
 But the main cost of draw calls only apply if each call submits too little data, since this will cause you to be CPU-bound, and stop you from utilizing the hardware fully.
 
-##GPU Limits
+## GPU Limits
  
 Based on this simple model it is possible to outline some of the fundamental properties underpinning the GPU performance.
  

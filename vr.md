@@ -27,7 +27,7 @@ head-mounted display. Shorter persistences will be required at higher pixel dens
 #Motion-To-Photon Latency 物理运动到光学显示时延
 Motion-to-Photon latency is the time needed for a user movement to be fully reflected on a display screen. If it takes 100ms to reflect your movements on the screen of your virtual reality headset when you make a movement (e.g. look to the left), the 100ms is the motion-to-photon latency.
 ![motion to photon](http://www.chioka.in/wp-content/uploads/2015/03/Motion-to-Photons-Latency.png)
-##VR processing model 
+## VR processing model 
 The classic processing model for a game or VR application is:
 Read user input -> run simulation -> issue rendering commands -> graphics drawing -> wait for vsync -> scanout
  * Read user input (I)
@@ -51,26 +51,26 @@ we can actually wrap multiple meshes up into a single large array of verts and d
 All of the meshes contained within a single VBO must have the same material settings for batching to work properly: the same texture, the same shader, and the same shader parameters. To leverage batching in Unity, you actually need to go a step further: objects will only be batched properly if they have the same material object pointer.
 
 # Display Technology
-##post-processing
+## post-processing
 Modern displays are also expected to perform a wide variety of processing on the incoming signal before they change the actual display elements.  A typical Full HD display today will accept 720p or interlaced composite signals and convert them to the 1920x1080 physical pixels.  24 fps movie footage will be converted to 60 fps refresh rates.  Stereoscopic input may be converted from side-by-side, top-down, or other formats to frame sequential for active displays, or interlaced for passive displays.  Content protection may be applied.  Many consumer oriented displays have started applying motion interpolation and other sophisticated algorithms that require multiple frames of buffering. 
 
 **Some of these processing tasks could be handled by only buffering a single scan line, but some of them fundamentally need one or more full frames of buffering, and display vendors have tended to implement the general case without optimizing for the cases that could be done with low or no delay.  Some consumer displays wind up buffering three or more frames internally, resulting in 50 milliseconds of latency even when the input data could have been fed directly into the display matrix.** - See more at: https://web.archive.org/web/20140719053303/http://www.altdev.co/2013/02/22/latency-mitigation-strategies/#sthash.JqdNiA89.dpuf
 
 A subtle latency point is that most displays present an image incrementally as it is scanned out from the computer, which has the effect that the bottom of the screen changes 16 milliseconds later than the top of the screen on a 60 fps display.  This is rarely a problem on a static display, but on a head mounted display it can cause the world to appear to shear left and right, or “waggle” as the head is rotated, because the source image was generated for an instant in time, but different parts are presented at different times.  This effect is usually masked by switching times on LCD HMDs, but it is obvious with fast OLED HMDs. - See more at: https://web.archive.org/web/20140719053303/http://www.altdev.co/2013/02/22/latency-mitigation-strategies/#sthash.JqdNiA89.dpuf
 
-##Pixel Fill Factor
+## Pixel Fill Factor
 ![Pixel Fill Factor](https://ksr-ugc.imgix.net/assets/001/126/559/e6412809759554c18d335384262a5fd4_original.png?v=1381666917&w=639&fit=max&auto=format&lossless=true&s=115933bb7ec56f8b9bf5ba6314e0ba01)
 
-##Pixel Switching Time
+## Pixel Switching Time
 Pixel Switching Time is the amount of time required for a pixel to switch from one color to another. switching colors very quickly, which was good, since it reduced the latency between movement and the image responding. However, it’s weakness was that it took a very long time to fully switch colors. This sometimes resulted in motion-blur effect as the frames switched, especially during quick movements of the head.
 ![pixel switching](http://www.chioka.in/wp-content/uploads/2015/03/pixel_switching_time.png)
 In this example, the pixel switching time for this (3 x 3) display is 3ms. This is because it takes 1ms to update one line of pixels and 3 updates to update the whole display.
 LCD displays have poor pixel switching time. Other technologies like OLED provide almost instantaneous response time.
-##Refresh Rate
+## Refresh Rate
 The refresh rate is the frequency the display fetches a new image to be drawn from the graphics card, which determines how long the latency to wait between each image. For a 60Hz display, the latency is calculated as (1000ms / 60Hz =) 16.67ms. This means even if the image takes zero latency to be drawn at the graphics card, and have zero pixel switching time, the image can only be updated as fast as 1 image every 16.67ms.
 
 To decrease latency of getting an image, a higher refresh rate display is needed because latency (ms) = 1000ms / refresh rate (Hz). For instance, a 120Hz will decrease this latency to 8.33ms.
-##Raster scanning
+## Raster scanning
 Raster scanning is the process of displaying an image by updating each pixel one after the other, rather than all at the same time, with all the pixels on the display updated over the course of one frame. **Now days the raster scan reflects the order in which pixel data is scanned out of the graphics adapter and into the display**. 
 
 It’s necessary that pixel data be scanned into the display in some time-sequential pattern, because the video link (HDMI, for example) transmits pixel data in a stream. However, it’s not required that these changes become visible over time. It would be quite possible to scan in a full frame to, say, an LCD panel while it was dark, wait until all the pixel data has been transferred, and then illuminate all the pixels at once with a short, bright light, so all the pixel updates become visible simultaneously.
@@ -80,14 +80,14 @@ related potential solution: increase the speed of scan-out and the speed with wh
 ![Raster scanning](http://media.steampowered.com/apps/abrashblog/blog8_fig1.png)
 
 [Raster-Scan Displays: More Than Meets The Eye](http://blogs.valvesoftware.com/abrash/raster-scan-displays-more-than-meets-the-eye/)
-##VSync
+## VSync
 All the drawing was done immediately after vsync;
 If your monitor is set at a specific refresh rate, it always updates the screen at that rate, even if nothing on it is changing. On an LCD, things work differently. Pixels on an LCD stay lit until they are told to change; they don't have to be refreshed. However, because of how VGA (and DVI) works, the LCD must still poll the video card at a certain rate for new frames. This is why LCD's still have a "refresh rate" even though they don't actually have to refresh.
 
 VSync solves this problem by creating a rule that says the back buffer can't copy to the frame buffer until right after the monitor refreshes. With a framerate higher than the refresh rate, this is fine. The back buffer is filled with a frame, the system waits, and after the refresh, the back buffer is copied to the frame buffer and a new frame is drawn in the back buffer, effectively capping your framerate at the refresh rate.
 [how-vsync-works-and-why](http://hardforum.com/threads/how-vsync-works-and-why-people-loathe-it.928593/)
 
-##Double-buffering
+## Double-buffering
 Double-buffering is a technique that mitigates the tearing problem somewhat, but not entirely. Basically you have a frame buffer and a back buffer. Whenever the monitor grabs a frame to refresh with, it pulls it from the frame buffer. The video card draws new frames in the back buffer, then copies it to the frame buffer when it's done. However the copy operation still takes time, so if the monitor refreshes in the middle of the copy operation, it will still have a torn image.
 
 In double buffering 1 frame is written to the backbuffer and then flipped over to the front buffer when it is rendered and scanned out through the DAC.
@@ -95,9 +95,9 @@ VSync solves this problem by creating a rule that says the back buffer can't cop
 
 Essentially this means that with double-buffered VSync, the framerate can only be equal to a discrete set of values equal to Refresh / N where N is some positive integer. That means if you're talking about 60Hz refresh rate, the only framerates you can get are 60, 30, 20, 15, 12, 10, etc etc. You can see the big gap between 60 and 30 there. Any framerate between 60 and 30 your video card would normally put out would get dropped to 30.
 
-##triple-buffering
+## triple-buffering
 There is a technique called triple-buffering that solves this VSync problem. Lets go back to our 50FPS, 75Hz example. Frame 1 is in the frame buffer, and 2/3 of frame 2 are drawn in the back buffer. The refresh happens and frame 1 is grabbed for the first time. The last third of frame 2 are drawn in the back buffer, and the first third of frame 3 is drawn in the second back buffer (hence the term triple-buffering). The refresh happens, frame 1 is grabbed for the second time, and frame 2 is copied into the frame buffer and the first part of frame 3 into the back buffer. The last 2/3 of frame 3 are drawn in the back buffer, the refresh happens, frame 2 is grabbed for the first time, and frame 3 is copied to the frame buffer. The process starts over. This time we still got 2 frames, but in only 3 refresh cycles. That's 2/3 of the refresh rate, which is 50FPS, exactly what we would have gotten without it. Triple-buffering essentially gives the video card someplace to keep doing work while it waits to transfer the back buffer to the frame buffer, so it doesn't have to waste time. Unfortunately, triple-buffering isn't available in every game, and in fact it isn't too common. It also can cost a little performance to utilize, as it requires extra VRAM for the buffers, and time spent copying all of them around. However, triple-buffered VSync really is the key to the best experience as you eliminate tearing without the downsides of normal VSync (unless you consider the fact that your FPS is capped a downside... which is silly because you can't see an FPS higher than your refresh anyway).
-##Front Buffer Rendering
+## Front Buffer Rendering
 a single buffer that you can render to while it is being scanned to the screen. To avoid tear lines, it is up to the application to draw only in areas of the window that aren't currently being scanned out.
 [ref](https://developer.oculus.com/documentation/mobilesdk/latest/concepts/mobile-frontbufferrendering/)
 

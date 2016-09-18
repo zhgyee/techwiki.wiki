@@ -1,5 +1,5 @@
 # AudioManage useages 
-## headset 
+##  headset 
 ```
     // Set audio mode to communication
     AudioManager audioManager =

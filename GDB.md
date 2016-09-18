@@ -28,7 +28,7 @@ thread id //switch to thread, id is first col
 ```
 
 #GDBClient调试远程程序
-## 5.0
+##  5.0
 
 ``` 
 gdbclient
@@ -38,7 +38,7 @@ b function
 b *0xaddr
 c
 ```
-## 4.4 before
+##  4.4 before
 
 4.4也可以用gdbclient,不过参数不一样，如下：
 `gdbclient app_process :5039 com.android.browser `

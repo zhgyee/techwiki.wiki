@@ -258,7 +258,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	setupFrameBuffer();
 	flushSetupCommandBuffer();
 ```
-##createCommandPool
+## createCommandPool
 ```
 	VkCommandPoolCreateInfo cmdPoolInfo = {};
 	cmdPoolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
@@ -266,7 +266,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	cmdPoolInfo.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
 	VK_CHECK_RESULT(vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool));
 ```
-##createSetupCommandBuffer
+## createSetupCommandBuffer
 ```
 	VkCommandBufferAllocateInfo cmdBufAllocateInfo =
 		vkTools::initializers::commandBufferAllocateInfo(
@@ -281,7 +281,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 
 	VK_CHECK_RESULT(vkBeginCommandBuffer(setupCmdBuffer, &cmdBufInfo));
 ```
-##setupSwapChain
+## setupSwapChain
 ```
 	// Get physical device surface properties and formats
 	VkSurfaceCapabilitiesKHR surfCaps;
@@ -380,7 +380,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 		assert(!err);
 	}			
 ```
-##createCommandBuffers
+## createCommandBuffers
 ```
 	// Create one command buffer per frame buffer
 	// in the swap chain
@@ -407,7 +407,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	VK_CHECK_RESULT(vkAllocateCommandBuffers(device, &cmdBufAllocateInfo, postPresentCmdBuffers.data()));
 
 ```
-##buildPresentCommandBuffers
+## buildPresentCommandBuffers
 ```
 	VkCommandBufferBeginInfo cmdBufInfo = vkTools::initializers::commandBufferBeginInfo();
 
@@ -472,7 +472,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 		VK_CHECK_RESULT(vkEndCommandBuffer(prePresentCmdBuffers[i]));
 	}
 ```
-###setupDepthStencil()
+## #setupDepthStencil()
 ```
 	VkImageCreateInfo image = {};
 	image.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
@@ -581,7 +581,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 
 	VK_CHECK_RESULT(vkCreateRenderPass(device, &renderPassInfo, nullptr, &renderPass));
 ```
-##createPipelineCache
+## createPipelineCache
 ```
 	VkPipelineCacheCreateInfo pipelineCacheCreateInfo = {};
 	pipelineCacheCreateInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO;

@@ -7,12 +7,12 @@ CPU registers
 Call stack
 Stack content of each call
 
-##Using ndk-stack
+## Using ndk-stack
 ```
 ./ndk-stack -sym ~/myrelease/symbols -dump ~/win/bytesthink/Documents/test/perform_releases/tombstone_01
 ```
 
-##Using the addr2line
+## Using the addr2line
 ```
 addr2line -f -e ~/myrelease/symbols/system/lib/libmytestt.so 00003a93
 ```

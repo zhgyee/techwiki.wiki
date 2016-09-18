@@ -1,5 +1,5 @@
 #camera
-##dump in HAL
+## dump in HAL
 ```
 setprop  "persist.camera.dumpimg"
 #define QCAMERA_DUMP_FRM_PREVIEW    1
@@ -11,7 +11,7 @@ setprop  "persist.camera.dumpimg"
 
 #define QCAMERA_DUMP_FRM_MASK_ALL    0x000000ff 
 ```
-##dump in ISP
+## dump in ISP
 ```
 setprop  "persist.camera.isp.dump" 参数如下： 
 

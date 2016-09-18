@@ -116,7 +116,7 @@ git push ssh://xxx@0.0.0.0:29418/platform/frameworks/webview HEAD:refs/for/xxx5.
 ```
 branch name `xxx5.1_trunk` get from `git branch -r`
 
-## 切换到需要提交的分支
+##  切换到需要提交的分支
 ```
 git checkout -b local_branch --track korg/remote_branch
 git pull

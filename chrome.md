@@ -1,11 +1,11 @@
 #chrome
-##chrome trace
+## chrome trace
 1. start up chrome with below commandline
 `google-chrome --enable-impl-side-painting --enable-skia-benchmarking`
 `google-chrome --enable-threaded-compositing --force-compositing-mode --enable-impl-side-painting --enable-skia-benchmarking --allow-webui-compositing`
 2. goto follow URL
 `chrome://inspect/?trace`
-## Rendering steps
+##  Rendering steps
 1.   Parsing, which turns a chunk of HTML into DOM nodes
 
 2.   Style, which resolves CSS on the DOM

@@ -6,7 +6,7 @@ Add your content here.
 # Makefile #
 
 LOCAL\_LDFLAGS := -L/$(LOCAL\_PATH)/lib/arm-eabi-android/ -lsomelib
-##reference
+## reference
 https://www.ibm.com/developerworks/cn/opensource/os-cn-android-build/
 # showcommands #
 
