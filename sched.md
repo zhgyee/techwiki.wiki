@@ -10,7 +10,7 @@ int sched_getscheduler(pid_t pid);
 设置进程或线程的调度器
 * SCHED_OTHER the standard round-robin time-sharing policy;
 * SCHED_IDLE for running very low priority background jobs.
-* SCHED_BATCH 适合后台CPU消耗型的任务
+* SCHED_BATCH 针对具有batch风格（批处理）进程的调度策略，适合后台CPU消耗型的任务
 
 For each of the above policies, param->sched_priority must be 0.
 * SCHED_FIFO    a first-in, first-out policy; 按照优先级顺序执行，会抢占其它任务，如果不主动让出CPU，则会一直占用
@@ -22,6 +22,7 @@ For each of the above policies, param->sched_priority specifies a scheduling pri
 **内核线程可以通过sched_setscheduler_nocheck()来设置**
 
 # setpriority
+设置SCHED_OTHER调度器的nice值
 ```
 int setpriority(int which, int who, int prio);
 ```
