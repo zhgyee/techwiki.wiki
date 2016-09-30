@@ -1,4 +1,5 @@
 # sched_setscheduler
+设置进程或线程的调度器
 ```
 #include <sched.h>
 
@@ -7,7 +8,7 @@ int sched_setscheduler(pid_t pid, int policy,
 
 int sched_getscheduler(pid_t pid);
 ```
-设置进程或线程的调度器
+policy的类型：
 * SCHED_OTHER the standard round-robin time-sharing policy;
 * SCHED_IDLE for running very low priority background jobs.
 * SCHED_BATCH 针对具有batch风格（批处理）进程的调度策略，适合后台CPU消耗型的任务
