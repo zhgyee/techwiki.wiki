@@ -19,3 +19,7 @@ SurfaceFlinger::setTransactionState
 SurfaceFlinger::setClientStateLocked
 
 ```
+
+#display layer stack
+每个display device都将display id做为display layer stack的值，每个surface都携带相应的display id(layer stack)来决定显示在哪个display上，
+如将virtual display layer stack设置为0，则所有的surface layer(surface的layer stack默认都为0)都将显示到virtual display上面，这样可以实现截屏。
