@@ -54,5 +54,5 @@ pixel per degree（像素每度）——是指一度所包含的像素。
 
 # ref
 [如何看待 PSVR 100度的可视角度？](https://www.zhihu.com/question/41515018)    
-[理想的VR头显需要达到多少分辨率，才能消除纱门效应？](https://www.zhihu.com/question/39696826)
+[理想的VR头显需要达到多少分辨率，才能消除纱门效应？](https://www.zhihu.com/question/39696826)    
 [浅析VR透镜与视场角](http://mp.weixin.qq.com/s?__biz=MzAxNDk2NTE1NA==&mid=100000015&idx=1&sn=8ec0b4fdbb5f902c29f7f12da22713dc#rd)
