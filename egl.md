@@ -86,3 +86,26 @@ glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tnam
 *status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
 //rendring to FOB...                        
 ```
+# EGLImage
+```
+MALI_IMPL EGLImageKHR eglCreateImageKHR(EGLDisplay display, EGLContext context, EGLenum target, EGLClientBuffer buffer,
+        const EGLint *attrib_list)
+{
+    heap = &dpy->common_ctx->default_heap;
+    new_img = cmem_hmem_heap_alloc(heap, sizeof(*new_img), CMEM_ALIGNMENT_DEFAULT_LOG2);
+        res = dpy->winsys->get_native_buffer(dpy->winsys_data, target, NULL, buffer, &color_buffer);
+    return new_img;
+}
+/*android/winsys/jbmr1/mali_egl_winsys_android.cpp*/
+static EGLint get_native_buffer( egl_winsys_display *dpy, EGLenum type, EGLConfig config,
+                                 EGLClientBuffer native_buffer, egl_color_buffer **color_buffer)
+{
+        android_native_buffer_t *buffer = (android_native_buffer_t *)native_buffer;
+        bres = winsysp_native_buffer_validate(buffer, &planes, &format);
+        cb = egl_color_buffer_wrap_external_planar( dpy->egl_dpy, &planes, buffer->width, buffer->height,
+                                    config, format, EGL_FALSE, winsysp_color_buffer_destructor);
+        /* Reference the native buffer */
+        buffer->common.incRef(&buffer->common);
+}                                    
+
+```
