@@ -62,9 +62,9 @@ sudo /home/zhgyee/workspace/exynos/7420/out/host/linux-x86/bin/fastboot reboot
 make -f Makefile_aarch64 CROSS_COMPILE=$KERNEL_CROSS_COMPILE_PATH
 ```
 
-#trace info
+# trace info
 
-#sys control
+# sys control
 ```
 adb shell cat /sys/class/devfreq/exynos7-devfreq-int/available_frequencies
 100000 200000 266000 334000 400000 500000 510000 520000 530000 540000 550000 560000
@@ -79,22 +79,28 @@ adb shell
 echo 4 > /sys/devices/system/march-hotplug/cl0_min_num
 echo 4 > /sys/devices/system/march-hotplug/cl1_min_num
 
-echo 544 > /sys/devices/14ac0000.mali/clock
+echo 700 > /sys/devices/14ac0000.mali/clock
 
 /sys/devices/system/cpu
 cat /sys/devices/10060000.tmu/curr_temp
 //0-bigcore 2-gpu
-#7420
+
+# set cpu irq affinity
+```
+ echo e> /proc/irq/273/smp_affinity 
+ cat /proc/irq/273/smp_affinity
+```
+# 7420
 ```
 while true; do cat /sys/devices/10060000.tmu/curr_temp && cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/exynos7-devfreq-mif/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-int/cur_freq && cat /sys/class/devfreq/exynos7-devfreq-disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq && cat /sys/devices/14ac0000.mali/time_in_state /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
 ```
-#8890
+# 8890
 ```
 while true; do cat /sys/devices/14ac0000.mali/clock && cat /sys/class/devfreq/17000010.devfreq_mif/cur_freq && cat /sys/class/devfreq/17000020.devfreq_int/cur_freq && cat /sys/class/devfreq/17000030.devfreq_disp/cur_freq && cat /sys/devices/system/cpu/online && cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq && cat /sys/devices/14ac0000.mali/time_in_state /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
 ```
 while true; do cat /sys/devices/10060000.tmu/curr_temp /sys/devices/14ac0000.mali/utilization_stats; sleep 1; done
 
-#battery temp & current
+# battery temp & current
 ```
 adb shell dmesg  | grep healthd
 cat /sys/class/power_supply/battery/uevent
