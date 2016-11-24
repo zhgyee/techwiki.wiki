@@ -1,5 +1,5 @@
 
-#GPU
+# GPU
 移动GPU在通用计算方面（GPGPU）主要包括OpenCL、shader、renderscipt等。
    NVIDIA      CUDA
    Intel           TBB，Cilk
@@ -7,7 +7,7 @@
    Apple          GCD
    Khronos      OpenCL
    Google        RenderScript
-#DSP
+# DSP
 高通的Hexagon DSP目前主要用在voice/audio方面，比如 麦克风降噪、声音特效等。
 DSP是长指令系统，是典型的单指令多数据（SIMD）的体系结构，它不擅长逻辑控制，但是确实天生的向量计算机器，他虽然是单核的，但是支持超 线程，所以功耗只有CPU的十分之一。
 高通已经开始逐步开放Hexagon DSP SDK给客户使用，比如我们公司的无人机项目的飞控模块就是运行在DSP上，还有VR/AR的一些 数字图像处理等。

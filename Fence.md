@@ -1,4 +1,4 @@
-#recommended reference
+# recommended reference
 csdn-jinzhuojun
 #Prevent GPU buffering using fence
 
@@ -12,7 +12,7 @@ BlockUntilFenceIsReached();
 While this should always prevent excessive command buffering on any conformant driver, ***it could conceivably fail to provide an accurate vertical sync timing point if the driver was transparently implementing triple buffering***.
 - See more at: https://web.archive.org/web/20140719053303/http://www.altdev.co/2013/02/22/latency-mitigation-strategies/#sthash.JqdNiA89.dpuf
 
-#create GLFence frome fd
+# create GLFence frome fd
 ```
 if (SyncFeatures::getInstance().useWaitSync()) {
     // Create an EGLSyncKHR from the current fence.
@@ -63,7 +63,7 @@ if (SyncFeatures::getInstance().useWaitSync()) {
 }
 
 ```
-#create native fence from elg
+# create native fence from elg
 ```
 if (SyncFeatures::getInstance().useNativeFenceSync()) {
     EGLSyncKHR sync = eglCreateSyncKHR(dpy,
@@ -91,7 +91,7 @@ if (SyncFeatures::getInstance().useNativeFenceSync()) {
     }
 }
 ```
-#using EGL Fence
+# using EGL Fence
 1. eglCreateSyncKHR---Create a fence for the outstanding accesses 
 2. eglClientWaitSyncKHR---client should wait the fence finished
 

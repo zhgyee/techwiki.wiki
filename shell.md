@@ -48,3 +48,9 @@ do
    echo "Welcome $c times"
 done
 ```
+
+[xargs](xargs.md)
+
+[autotools](autotools.md)
+
+[repo](repo.md)

@@ -1,4 +1,4 @@
-#Difference between CPU time and wall time
+# Difference between CPU time and wall time
 CPU time is not wall time (as in a clock on the wall). 
 
 CPU time is the total execution time or runtime for which the CPU was dedicated to a process. 

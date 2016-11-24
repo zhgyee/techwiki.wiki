@@ -1,4 +1,4 @@
-#API data struct
+# API data struct
 ```
 	// The pipeline (state objects) is a static store for the 3D pipeline states (including shaders)
 	// Other than OpenGL this makes you setup the render states up-front
@@ -35,13 +35,13 @@
 		VkSemaphore renderComplete;
 	} semaphores;
 ```
-#api seq
+# api seq
 ```
 vulkanExample->initVulkan(false);
 vulkanExample->initSwapchain();
 vulkanExample->prepare();
 ```
-#initVulkan
+# initVulkan
 ```
 vkCreateInstance(&instanceCreateInfo, nullptr, &instance);
 vkEnumeratePhysicalDevices(instance, &gpuCount, nullptr)
@@ -60,7 +60,7 @@ vkCreateAndroidSurfaceKHR(instance, &surfaceCreateInfo, NULL, &surface);
 //createCommandPool
 vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 ```
-#CreateInstance
+# CreateInstance
 ```
 	VkApplicationInfo appInfo = {};
 	appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
@@ -91,7 +91,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	}
 	vkCreateInstance(&instanceCreateInfo, nullptr, &instance);
 ```
-#Create devices
+# Create devices
 ```
 	// Physical device
 	uint32_t gpuCount = 0;
@@ -160,12 +160,12 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	// Gather physical device memory properties
 	vkGetPhysicalDeviceMemoryProperties(physicalDevice, &deviceMemoryProperties);	
 ```
-#get device queue
+# get device queue
 ```
 	// Get the graphics queue
 	vkGetDeviceQueue(device, graphicsQueueIndex, 0, &queue);
 ```
-#Create synchronization objects
+# Create synchronization objects
 ```
 	// Create synchronization objects
 	VkSemaphoreCreateInfo semaphoreCreateInfo = vkTools::initializers::semaphoreCreateInfo();
@@ -173,7 +173,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	// Ensures that the image is displayed before we start submitting new commands to the queu
 	VK_CHECK_RESULT(vkCreateSemaphore(device, &semaphoreCreateInfo, nullptr, &semaphores.presentComplete));
 ```
-#Submit info
+# Submit info
 ```
 	// Set up submit info structure
 	// Semaphores will stay the same during application lifetime
@@ -185,7 +185,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	submitInfo.signalSemaphoreCount = 1;
 	submitInfo.pSignalSemaphores = &semaphores.renderComplete;
 ```	
-#Init surface
+# Init surface
 ```
 	// Creates an os specific surface
 	// Tries to find a graphics and a present queue
@@ -245,7 +245,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	colorFormat = surfaceFormats[0].format;
 	colorSpace = surfaceFormats[0].colorSpace;	
 ```	
-#prepare
+# prepare
 ```
 	createCommandPool();
 	createSetupCommandBuffer();
@@ -472,7 +472,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 		VK_CHECK_RESULT(vkEndCommandBuffer(prePresentCmdBuffers[i]));
 	}
 ```
-## #setupDepthStencil()
+## setupDepthStencil()
 ```
 	VkImageCreateInfo image = {};
 	image.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
@@ -525,7 +525,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	depthStencilView.image = depthStencil.image;
 	VK_CHECK_RESULT(vkCreateImageView(device, &depthStencilView, nullptr, &depthStencil.view));
 ```
-#setupRenderPass
+# setupRenderPass
 ```
 	VkAttachmentDescription attachments[2] = {};
 
@@ -588,7 +588,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	VK_CHECK_RESULT(vkCreatePipelineCache(device, &pipelineCacheCreateInfo, nullptr, &pipelineCache));
 ```
 
-#setupFrameBuffer
+# setupFrameBuffer
 ```
 	VkImageView attachments[2];
 
@@ -613,7 +613,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 		VK_CHECK_RESULT(vkCreateFramebuffer(device, &frameBufferCreateInfo, nullptr, &frameBuffers[i]));
 	}
 ```
-#flushSetupCommandBuffer
+# flushSetupCommandBuffer
 ```
 	VK_CHECK_RESULT(vkEndCommandBuffer(setupCmdBuffer));
 
@@ -628,7 +628,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	vkFreeCommandBuffers(device, cmdPool, 1, &setupCmdBuffer);
 ```
 
-#prepareVertices
+# prepareVertices
 ```
 	// Static data like vertex and index buffer should be stored on the device memory 
 	// for optimal (and fastest) access by the GPU
@@ -702,7 +702,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	vkFreeMemory(device, stagingBuffers.vertices.memory, nullptr);
 ```
 
-#prepareUniformBuffers
+# prepareUniformBuffers
 ```
 	// Prepare and initialize a uniform buffer block containing shader uniforms
 	// In Vulkan there are no more single uniforms like in GL
@@ -750,7 +750,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 	memcpy(pData, &uboVS, sizeof(uboVS));
 	vkUnmapMemory(device, uniformDataVS.memory);		
 ```
-#setupDescriptorSetLayout
+# setupDescriptorSetLayout
 ```
 	// Setup layout of descriptors used in this example
 	// Basically connects the different shader stages to descriptors
@@ -787,7 +787,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 
 ```
 
-#preparePipelines
+# preparePipelines
 ```
 	// Create our rendering pipeline used in this example
 	// Vulkan uses the concept of rendering pipelines to encapsulate
@@ -913,7 +913,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 
 ```
 
-#setupDescriptorPool
+# setupDescriptorPool
 ```
 	// We need to tell the API the number of max. requested descriptors per type
 	VkDescriptorPoolSize typeCounts[1];
@@ -941,7 +941,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 
 ```
 
-#setupDescriptorSet
+# setupDescriptorSet
 ```
 	// Allocate a new descriptor set from the global descriptor pool
 	VkDescriptorSetAllocateInfo allocInfo = {};
@@ -969,7 +969,7 @@ vkCreateCommandPool(device, &cmdPoolInfo, nullptr, &cmdPool)
 
 	vkUpdateDescriptorSets(device, 1, &writeDescriptorSet, 0, NULL);
 ```
-#draw
+# draw
 ```
 	// Get next image in the swap chain (back/front buffer)
 	VK_CHECK_RESULT(swapChain.acquireNextImage(semaphores.presentComplete, &currentBuffer));

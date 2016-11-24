@@ -1,4 +1,4 @@
-#wakelock
+# wakelock
 ## wakelock used in chromium
 ```
 @CalledByNative

@@ -1,4 +1,4 @@
-#hwc
+# hwc
 
 - hwcomposer set
 ```
@@ -29,7 +29,7 @@ ExynosOverlayDisplay::configureHandle(){
 }
 ```
 
-#display s3cfb
+# display s3cfb
 ## init & probe
 ```
 int create_decon_display_controller(struct platform_device *pdev) {
@@ -111,7 +111,7 @@ static int s3c_fb_wait_for_vsync_thread(void *data)
 }
 ```
 
-#decon
+# decon
 
 ```
 static int decon_probe(struct platform_device *pdev)
